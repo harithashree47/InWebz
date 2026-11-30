@@ -1,15 +1,13 @@
 import React from 'react';
 import Hero from './Hero';
-import DemoBanner from './DemoBanner';
-import Highlights from './Highlights';
 import About from './About';
+import Highlights from './Highlights';
 import Services from './Services';
 import Projects from './Projects';
 import Expertise from './Expertise';
 import Process from './Process';
 import Testimonials from './Testimonials';
 import Contact from './Contact';
-import FinalCta from './FinalCta';
 
 export default function HomePage({ onOpenContact }) {
   const scrollToContact = () => {
@@ -23,14 +21,11 @@ export default function HomePage({ onOpenContact }) {
       {/* 02. HERO SECTION */}
       <Hero onBuildTogether={scrollToContact} />
 
-      {/* DEMO OFFER BANNER */}
-      <DemoBanner onBookDemo={scrollToContact} />
-
-      {/* 03. COMPANY HIGHLIGHTS */}
-      <Highlights />
-
       {/* 04. ABOUT US */}
       <About onDiscoverStory={scrollToContact} />
+
+      {/* 03. OUR IMPACT IN NUMBERS */}
+      <Highlights />
 
       {/* 05. OUR SERVICES */}
       <Services onSelectService={scrollToContact} />
@@ -49,9 +44,6 @@ export default function HomePage({ onOpenContact }) {
 
       {/* 12. CONTACT SECTION */}
       <Contact />
-
-      {/* 13. FINAL CTA */}
-      <FinalCta onGetStarted={scrollToContact} />
     </div>
   );
 }

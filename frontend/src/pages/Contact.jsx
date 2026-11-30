@@ -1,6 +1,28 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send, CheckCircle2 } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, CheckCircle2, Clock } from 'lucide-react';
 import Button from '../components/common/Button';
+import FadeIn from '../components/common/FadeIn';
+
+const CONTACT_CHANNELS = [
+  {
+    label: 'Email Us',
+    value: 'inwebzsoftware@gmail.com',
+    href: 'mailto:inwebzsoftware@gmail.com',
+    Icon: Mail,
+  },
+  {
+    label: 'Call Us',
+    value: '+91 63741 89206',
+    href: 'tel:+916374189206',
+    Icon: Phone,
+  },
+  {
+    label: 'Headquarters',
+    value: 'Chennai, India • Global Delivery',
+    href: null,
+    Icon: MapPin,
+  },
+];
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -29,86 +51,114 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative py-20 sm:py-28 overflow-hidden bg-white w-full border-t border-slate-100">
+    <section
+      id="contact"
+      className="relative py-20 sm:py-28 overflow-hidden bg-[#f8f9fc] w-full border-t border-slate-200/60"
+    >
       <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
-          {/* Left Column: Heading, Description & Contact Details */}
-          <div className="lg:col-span-5 space-y-7 text-left">
-            <div className="inline-block">
-              <span className="text-base sm:text-lg font-bold font-heading text-[#090e1a] tracking-tight">
-                Let&apos;s Create Something Extraordinary
-              </span>
-              <span className="block h-[2.5px] w-24 bg-[#8B5CF6] rounded-full mt-1.5" />
-            </div>
-
-            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold font-heading text-[#090e1a] tracking-tight leading-[1.18]">
-              Big Ideas Begin With A{' '}
-              <span className="block mt-1 text-[#8B5CF6]">
-                Simple Conversation.
-              </span>
-            </h2>
-
-            <p className="text-base sm:text-lg text-[#1e293b] font-normal leading-relaxed">
-              Whether you're building something new or transforming what already exists, we're ready to explore possibilities with you. Let's turn your vision into a digital reality.
-            </p>
-
-            {/* Contact Details Card on clean white */}
-            <div className="bg-white rounded-3xl p-7 sm:p-8 border border-slate-200/80 shadow-soft-card space-y-6">
-              <h3 className="text-xl font-bold font-heading text-slate-900">
-                Let's Connect. We'd Love To Hear What's On Your Mind.
-              </h3>
-
-              <div className="space-y-4">
-                <div className="flex items-center gap-3.5 text-base font-semibold text-slate-800">
-                  <div className="p-2.5 rounded-xl bg-violet-50 text-[#8B5CF6] shrink-0">
-                    <Mail className="h-5 w-5" />
-                  </div>
-                  <a href="mailto:hello@inwebz.com" className="hover:text-[#8B5CF6] transition-colors">
-                    hello@inwebz.com
-                  </a>
-                </div>
-
-                <div className="flex items-center gap-3.5 text-base font-semibold text-slate-800">
-                  <div className="p-2.5 rounded-xl bg-violet-50 text-[#8B5CF6] shrink-0">
-                    <Phone className="h-5 w-5" />
-                  </div>
-                  <a href="tel:+919876543210" className="hover:text-[#8B5CF6] transition-colors">
-                    +91 98765 43210
-                  </a>
-                </div>
-
-                <div className="flex items-center gap-3.5 text-base font-semibold text-slate-800">
-                  <div className="p-2.5 rounded-xl bg-violet-50 text-[#8B5CF6] shrink-0">
-                    <MapPin className="h-5 w-5" />
-                  </div>
-                  <span>Chennai, India • Global Client Delivery</span>
-                </div>
-              </div>
-            </div>
+        {/* Section Header */}
+        <FadeIn delay={1} className="max-w-3xl mx-auto text-center mb-14">
+          <div className="inline-block mb-4">
+            <span className="text-base sm:text-lg font-bold font-heading text-[#090e1a] tracking-tight">
+              Get In Touch
+            </span>
+            <span className="block h-[2.5px] w-24 bg-[#8B5CF6] rounded-full mt-1.5 mx-auto" />
           </div>
 
-          {/* Right Column: Form on clean white */}
-          <div className="lg:col-span-7">
-            <div className="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200/80 shadow-xl">
+          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold font-heading text-[#090e1a] tracking-tight leading-[1.18]">
+            Big Ideas Begin With A{' '}
+            <span className="block mt-1 text-[#8B5CF6]">
+              Simple Conversation.
+            </span>
+          </h2>
+
+          <p className="text-sm sm:text-base text-slate-600 font-normal leading-relaxed mt-4 max-w-2xl mx-auto">
+            Whether you&apos;re launching a new product or scaling an existing platform, our team is ready to turn your vision into reality.
+          </p>
+        </FadeIn>
+
+        {/* Unified Executive Split Card */}
+        <FadeIn delay={2}>
+          <div className="max-w-6xl mx-auto rounded-3xl bg-white border border-slate-200/75 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.12)] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+            {/* Left Panel: Dark Obsidian Contact Info */}
+            <div className="lg:col-span-5 relative bg-gradient-to-br from-[#0c1222] via-[#090e1a] to-[#131b2e] p-8 sm:p-10 text-white flex flex-col justify-between overflow-hidden">
+              {/* Subtle Matrix Grid & Violet Glow */}
+              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#8B5CF6_1px,transparent_1px)] [background-size:20px_20px] opacity-15" />
+              <div className="pointer-events-none absolute -bottom-20 -right-20 w-64 h-64 rounded-full bg-[#8B5CF6]/20 blur-3xl" />
+
+              <div className="relative z-10 space-y-8">
+                <div>
+                  <h3 className="text-2xl font-bold font-heading text-white">
+                    Contact Information
+                  </h3>
+                  <p className="text-sm text-slate-300 leading-relaxed mt-2">
+                    Share your goals and our technical lead will get back to you within 2 business hours.
+                  </p>
+                </div>
+
+                <div className="space-y-5">
+                  {CONTACT_CHANNELS.map((item) => {
+                    const Icon = item.Icon;
+                    const content = (
+                      <div className="flex items-center gap-4 group">
+                        <div className="h-11 w-11 rounded-xl bg-white/5 border border-white/10 text-[#a78bfa] flex items-center justify-center shrink-0 group-hover:bg-[#8B5CF6] group-hover:text-white group-hover:border-[#8B5CF6] transition-all duration-300">
+                          <Icon className="h-5 w-5" />
+                        </div>
+                        <div>
+                          <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                            {item.label}
+                          </div>
+                          <div className="text-sm sm:text-base font-semibold text-white group-hover:text-violet-300 transition-colors">
+                            {item.value}
+                          </div>
+                        </div>
+                      </div>
+                    );
+
+                    return item.href ? (
+                      <a key={item.label} href={item.href} className="block">
+                        {content}
+                      </a>
+                    ) : (
+                      <div key={item.label}>{content}</div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Bottom Availability Strip */}
+              <div className="relative z-10 mt-10 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/20 text-emerald-300 font-semibold">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  Available for New Projects
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-slate-400 font-medium">
+                  <Clock className="h-3.5 w-3.5 text-[#a78bfa]" />
+                  Free Consultation
+                </span>
+              </div>
+            </div>
+
+            {/* Right Panel: Clean Modern SaaS Form */}
+            <div className="lg:col-span-7 p-8 sm:p-10 bg-white">
               {submitted ? (
-                <div className="py-14 text-center space-y-4">
-                  <div className="h-16 w-16 rounded-full bg-violet-50 text-[#8B5CF6] mx-auto flex items-center justify-center">
+                <div className="h-full min-h-[340px] flex flex-col items-center justify-center text-center space-y-4 py-8">
+                  <div className="h-16 w-16 rounded-full bg-violet-50 text-[#8B5CF6] flex items-center justify-center">
                     <CheckCircle2 className="h-9 w-9" />
                   </div>
-                  <h3 className="text-2xl sm:text-3xl font-bold font-heading text-slate-900">
+                  <h3 className="text-2xl sm:text-3xl font-bold font-heading text-[#090e1a]">
                     Conversation Started!
                   </h3>
-                  <p className="text-base text-[#1e293b] max-w-sm mx-auto font-normal">
+                  <p className="text-sm sm:text-base text-slate-600 max-w-sm">
                     Thank you! Our technical lead will review your message and reach out within 2 hours.
                   </p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    {/* Your Name */}
                     <div>
-                      <label className="text-sm font-bold text-slate-800 block mb-1.5 font-heading">
-                        Your Name *
+                      <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-2">
+                        Full Name *
                       </label>
                       <input
                         type="text"
@@ -116,13 +166,12 @@ export default function Contact() {
                         placeholder="e.g. Alex Morgan"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 text-slate-900 placeholder-slate-400 text-base focus:outline-none focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/20 transition-all font-medium"
+                        className="w-full px-4 py-3 rounded-xl bg-slate-50/60 border border-slate-200 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:bg-white focus:border-[#8B5CF6] focus:ring-4 focus:ring-[#8B5CF6]/10 transition-all font-medium"
                       />
                     </div>
 
-                    {/* Work Email */}
                     <div>
-                      <label className="text-sm font-bold text-slate-800 block mb-1.5 font-heading">
+                      <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-2">
                         Work Email *
                       </label>
                       <input
@@ -131,36 +180,34 @@ export default function Contact() {
                         placeholder="alex@company.com"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 text-slate-900 placeholder-slate-400 text-base focus:outline-none focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/20 transition-all font-medium"
+                        className="w-full px-4 py-3 rounded-xl bg-slate-50/60 border border-slate-200 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:bg-white focus:border-[#8B5CF6] focus:ring-4 focus:ring-[#8B5CF6]/10 transition-all font-medium"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    {/* Contact Number */}
                     <div>
-                      <label className="text-sm font-bold text-slate-800 block mb-1.5 font-heading">
+                      <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-2">
                         Contact Number *
                       </label>
                       <input
                         type="tel"
                         required
-                        placeholder="+91 98765 43210"
+                        placeholder="+91 63741 89206"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 text-slate-900 placeholder-slate-400 text-base focus:outline-none focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/20 transition-all font-medium"
+                        className="w-full px-4 py-3 rounded-xl bg-slate-50/60 border border-slate-200 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:bg-white focus:border-[#8B5CF6] focus:ring-4 focus:ring-[#8B5CF6]/10 transition-all font-medium"
                       />
                     </div>
 
-                    {/* What Are You Looking To Build? */}
                     <div>
-                      <label className="text-sm font-bold text-slate-800 block mb-1.5 font-heading">
+                      <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-2">
                         What Are You Looking To Build?
                       </label>
                       <select
                         value={formData.lookingToBuild}
                         onChange={(e) => setFormData({ ...formData, lookingToBuild: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 text-slate-900 text-base focus:outline-none focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/20 transition-all bg-white font-medium"
+                        className="w-full px-4 py-3 rounded-xl bg-slate-50/60 border border-slate-200 text-slate-900 text-sm focus:outline-none focus:bg-white focus:border-[#8B5CF6] focus:ring-4 focus:ring-[#8B5CF6]/10 transition-all font-medium"
                       >
                         <option>Web Development</option>
                         <option>Mobile App Development</option>
@@ -173,10 +220,9 @@ export default function Contact() {
                     </div>
                   </div>
 
-                  {/* Tell Us About Your Project */}
                   <div>
-                    <label className="text-sm font-bold text-slate-800 block mb-1.5 font-heading">
-                      Tell Us About Your Project *
+                    <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-2">
+                      Project Details *
                     </label>
                     <textarea
                       rows={4}
@@ -184,16 +230,15 @@ export default function Contact() {
                       placeholder="Share your goals, target timeline, features, or technical questions..."
                       value={formData.projectDetails}
                       onChange={(e) => setFormData({ ...formData, projectDetails: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-slate-900 placeholder-slate-400 text-base focus:outline-none focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/20 transition-all resize-none font-medium"
+                      className="w-full px-4 py-3 rounded-xl bg-slate-50/60 border border-slate-200 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:bg-white focus:border-[#8B5CF6] focus:ring-4 focus:ring-[#8B5CF6]/10 transition-all resize-none font-medium"
                     />
                   </div>
 
-                  {/* Button: Start A Conversation */}
                   <div className="pt-2">
                     <Button
                       variant="primary"
                       size="lg"
-                      className="w-full justify-center text-base font-bold py-3.5 shadow-lg shadow-violet-500/25"
+                      className="w-full justify-center rounded-xl text-sm sm:text-base font-bold py-3.5 shadow-[0_10px_25px_-5px_rgba(139,92,246,0.45)] hover:shadow-[0_14px_30px_-5px_rgba(139,92,246,0.6)] transition-all"
                       iconRight={<Send className="h-4 w-4" />}
                     >
                       Start A Conversation
@@ -203,7 +248,7 @@ export default function Contact() {
               )}
             </div>
           </div>
-        </div>
+        </FadeIn>
       </div>
     </section>
   );

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, ArrowUpRight, Eye, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ExternalLink, Eye, X } from 'lucide-react';
 import Button from '../components/common/Button';
 import FadeIn from '../components/common/FadeIn';
 import { PROJECT_CATEGORIES, PROJECTS } from '../data/projectsData';
@@ -183,7 +183,22 @@ export default function Projects() {
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-slate-100 flex items-center justify-end">
+                <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                  <a
+                    href={selectedModalProject.liveUrl || '#contact'}
+                    target={selectedModalProject.liveUrl ? '_blank' : undefined}
+                    rel={selectedModalProject.liveUrl ? 'noreferrer' : undefined}
+                    onClick={() => {
+                      if (!selectedModalProject.liveUrl) {
+                        setSelectedModalProject(null);
+                      }
+                    }}
+                    className="inline-flex items-center gap-2 text-sm font-bold text-[#8B5CF6] hover:text-[#7c3aed] hover:underline transition-colors"
+                  >
+                    <span>View Live URL</span>
+                    <ExternalLink className="h-4 w-4" />
+                  </a>
+
                   <Button
                     onClick={() => setSelectedModalProject(null)}
                     variant="primary"

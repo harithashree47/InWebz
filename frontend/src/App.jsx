@@ -3,6 +3,7 @@ import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import HomePage from './pages/HomePage';
 import ContactModal from './pages/ContactModal';
+import ScrollToTop from './components/common/ScrollToTop';
 import { useScrollSpy } from './hooks/useScrollSpy';
 
 const SECTION_IDS = [
@@ -40,6 +41,9 @@ export default function App() {
         isOpen={isNavContactOpen}
         onClose={() => setIsNavContactOpen(false)}
       />
+
+      {/* Floating Scroll to Top Button */}
+      <ScrollToTop />
     </div>
   );
 }
