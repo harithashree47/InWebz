@@ -5,7 +5,6 @@ import Highlights from './Highlights';
 import Services from './Services';
 import Projects from './Projects';
 import Expertise from './Expertise';
-import Process from './Process';
 import Testimonials from './Testimonials';
 import Contact from './Contact';
 
@@ -35,9 +34,6 @@ export default function HomePage({ onOpenContact }) {
 
       {/* 08. TECHNOLOGIES & EXPERTISE */}
       <Expertise />
-
-      {/* 09. DEVELOPMENT PROCESS */}
-      <Process />
 
       {/* 11. TESTIMONIALS */}
       <Testimonials />
