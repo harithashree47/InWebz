@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, Quote, Star } from 'lucide-react';
-import FadeIn from '../components/common/FadeIn';
+import FadeIn from '../common/FadeIn';
 
 const REVIEWS = [
   {

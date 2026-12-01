@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { ArrowRight, ArrowUpRight, ExternalLink, Eye, X } from 'lucide-react';
-import Button from '../components/common/Button';
-import FadeIn from '../components/common/FadeIn';
-import { PROJECT_CATEGORIES, PROJECTS } from '../data/projectsData';
+import Button from '../common/Button';
+import FadeIn from '../common/FadeIn';
+import { PROJECT_CATEGORIES, PROJECTS } from '../../data/projectsData';
 
 export default function Projects() {
   const [activeCategory, setActiveCategory] = useState('all');

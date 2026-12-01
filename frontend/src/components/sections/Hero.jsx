@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowRight, Star } from 'lucide-react';
-import Button from '../components/common/Button';
-import FadeIn from '../components/common/FadeIn';
+import Button from '../common/Button';
+import FadeIn from '../common/FadeIn';
 
 const BG_BUBBLES = [
   { id: 'bg-1', pos: 'top-24 left-[8%]', size: 'w-3 h-3', bubble: 'bg-[#7c3aed]/70', star: 'text-[#7c3aed] fill-[#7c3aed] h-4 w-4' },

@@ -1,12 +1,12 @@
 import React from 'react';
-import Hero from './Hero';
-import About from './About';
-import Highlights from './Highlights';
-import Services from './Services';
-import Projects from './Projects';
-import Expertise from './Expertise';
-import Testimonials from './Testimonials';
-import Contact from './Contact';
+import Hero from '../components/sections/Hero';
+import About from '../components/sections/About';
+import Highlights from '../components/sections/Highlights';
+import Services from '../components/sections/Services';
+import Projects from '../components/sections/Projects';
+import Expertise from '../components/sections/Expertise';
+import Testimonials from '../components/sections/Testimonials';
+import Contact from '../components/sections/Contact';
 
 export default function HomePage({ onOpenContact }) {
   const scrollToContact = () => {

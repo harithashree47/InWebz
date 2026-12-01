@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Rocket, Users, Wrench, Award } from 'lucide-react';
-import FadeIn from '../components/common/FadeIn';
+import FadeIn from '../common/FadeIn';
 
 const STATS = [
   {

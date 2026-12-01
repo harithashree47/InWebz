@@ -1,7 +1,7 @@
 import React from 'react';
 import { Eye, Target } from 'lucide-react';
-import Button from '../components/common/Button';
-import FadeIn from '../components/common/FadeIn';
+import Button from '../common/Button';
+import FadeIn from '../common/FadeIn';
 
 const PILLARS = [
   {

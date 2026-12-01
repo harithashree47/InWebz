@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Send, CheckCircle2, Clock } from 'lucide-react';
-import Button from '../components/common/Button';
-import FadeIn from '../components/common/FadeIn';
+import Button from '../common/Button';
+import FadeIn from '../common/FadeIn';
 
 const CONTACT_CHANNELS = [
   {

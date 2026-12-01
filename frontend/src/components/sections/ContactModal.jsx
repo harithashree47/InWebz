@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { X, Send, CheckCircle2 } from 'lucide-react';
-import Button from '../components/common/Button';
+import Button from '../common/Button';
 
 export default function ContactModal({ isOpen, onClose, defaultService = 'Web Development' }) {
   const [submitted, setSubmitted] = useState(false);
