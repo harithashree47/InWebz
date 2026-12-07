@@ -47,7 +47,7 @@ export default function Highlights() {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) setIsVisible(true);
+          setIsVisible(entry.isIntersecting);
         });
       },
       { threshold: 0.15 }
@@ -57,7 +57,10 @@ export default function Highlights() {
   }, []);
 
   useEffect(() => {
-    if (!isVisible) return undefined;
+    if (!isVisible) {
+      setCounts(STATS.map((stat) => `0${stat.number.endsWith('+') ? '+' : ''}`));
+      return undefined;
+    }
     rafs.current = [];
     STATS.forEach((stat, i) => {
       const startTime = performance.now();
@@ -88,7 +91,7 @@ export default function Highlights() {
       className="relative py-16 sm:py-20 overflow-hidden bg-gradient-to-b from-white via-[#faf9ff] to-white w-full"
     >
       <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 mb-10">
-        <FadeIn delay={1}>
+        <FadeIn delay={1} triggerOnce={false}>
           <div className="max-w-3xl text-center mx-auto">
             <div className="inline-block mb-3">
               <span className="text-base sm:text-lg font-bold font-heading text-[#090e1a] tracking-tight">
@@ -112,7 +115,7 @@ export default function Highlights() {
           const hasPlus = rawCount.endsWith('+');
           const numericPart = hasPlus ? rawCount.slice(0, -1) : rawCount;
           return (
-            <FadeIn key={idx} variant="fade-up" delayMs={idx * 100}>
+            <FadeIn key={idx} variant="fade-up" delayMs={idx * 100} triggerOnce={false}>
               <div className="px-4 py-4 flex flex-col items-center justify-center text-center">
                 <div className="text-4xl sm:text-5xl lg:text-[52px] font-normal font-heading tracking-tight text-[#090e1a] tabular-nums leading-none">
                   {numericPart}

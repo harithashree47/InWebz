@@ -26,7 +26,11 @@ function YoutubeIcon({ className = 'h-5 w-5' }) {
 }
 
 export default function Footer() {
-  const { ref: wordmarkRef, inView: wordmarkInView } = useInView({ threshold: 0.15 });
+  const { ref: wordmarkRef, inView: wordmarkInView } = useInView({
+    threshold: 0.15,
+    triggerOnce: false,
+    rootMargin: '0px',
+  });
 
   return (
     <footer className="relative bg-[#0a0e1a] pt-24 sm:pt-28 pb-0 overflow-hidden text-white w-full">
@@ -82,7 +86,7 @@ export default function Footer() {
         {/* Main Columns Grid - High contrast, prominent, clean */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-slate-800/80">
           {/* Column 1: Brand Info */}
-          <FadeIn variant="fade-down" delayMs={0} className="lg:col-span-5 space-y-4">
+          <FadeIn variant="fade-down" delayMs={0} triggerOnce={false} className="lg:col-span-5 space-y-4">
             <Logo theme="dark" size="md" />
 
             <div className="text-sm font-bold tracking-wider text-[#a78bfa] uppercase pt-2">
@@ -95,7 +99,7 @@ export default function Footer() {
           </FadeIn>
 
           {/* Column 2: Quick Links */}
-          <FadeIn variant="fade-down" delayMs={100} className="lg:col-span-2 space-y-4">
+          <FadeIn variant="fade-down" delayMs={100} triggerOnce={false} className="lg:col-span-2 space-y-4">
             <h4 className="text-base font-bold text-white font-heading tracking-tight">
               Quick Links
             </h4>
@@ -129,7 +133,7 @@ export default function Footer() {
           </FadeIn>
 
           {/* Column 3: Services */}
-          <FadeIn variant="fade-down" delayMs={180} className="lg:col-span-2 space-y-4">
+          <FadeIn variant="fade-down" delayMs={180} triggerOnce={false} className="lg:col-span-2 space-y-4">
             <h4 className="text-base font-bold text-white font-heading tracking-tight">
               Services
             </h4>
@@ -163,7 +167,7 @@ export default function Footer() {
           </FadeIn>
 
           {/* Column 4: Contact & Socials */}
-          <FadeIn variant="fade-down" delayMs={260} className="lg:col-span-3 space-y-4">
+          <FadeIn variant="fade-down" delayMs={260} triggerOnce={false} className="lg:col-span-3 space-y-4">
             <h4 className="text-base font-bold text-white font-heading tracking-tight">
               Connect With Us
             </h4>

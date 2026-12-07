@@ -33,8 +33,9 @@ export default function FadeIn({
   delay = 0,
   delayMs,
   variant = 'fade-up',
+  triggerOnce = true,
 }) {
-  const { ref, inView } = useInView({ threshold: 0.1 });
+  const { ref, inView } = useInView({ threshold: 0.1, triggerOnce });
   const styles = VARIANT_CLASSES[variant] || VARIANT_CLASSES['fade-up'];
   const computedDelay = delayMs !== undefined ? `${delayMs}ms` : delay ? `${delay * 100}ms` : undefined;
 
