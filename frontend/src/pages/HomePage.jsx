@@ -3,6 +3,7 @@ import Hero from '../components/sections/Hero';
 import About from '../components/sections/About';
 import Highlights from '../components/sections/Highlights';
 import Services from '../components/sections/Services';
+import Process from '../components/sections/Process';
 import Projects from '../components/sections/Projects';
 import Expertise from '../components/sections/Expertise';
 import Testimonials from '../components/sections/Testimonials';
@@ -28,6 +29,9 @@ export default function HomePage({ onOpenContact }) {
 
       {/* 05. OUR SERVICES */}
       <Services onSelectService={scrollToContact} />
+
+      {/* 06. OUR PROCESS */}
+      <Process />
 
       {/* 07. OUR PROJECTS */}
       <Projects />

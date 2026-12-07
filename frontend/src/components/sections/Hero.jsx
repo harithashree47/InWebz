@@ -102,15 +102,14 @@ export default function Hero({ onBuildTogether }) {
       {/* Crumpled Paper Background Image */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[url('/hero-crumpled-bg.jpg')] bg-cover bg-center bg-no-repeat opacity-45"
+        className="pointer-events-none absolute inset-0 bg-[url('/hero-crumpled-bg.jpg')] bg-cover bg-center bg-no-repeat opacity-65"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/75 via-[#faf8ff]/60 to-white/90"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/50 via-white/35 to-white/80"
       />
 
-      {/* Subtle Lavender Glows & Architectural Dot Grid */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#ddd6fe_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_80%_70%_at_50%_30%,#000_50%,transparent_100%)] opacity-55" />
+      {/* Subtle Lavender Glows */}
       <div className="pointer-events-none absolute -top-24 right-[8%] h-[420px] w-[420px] rounded-full bg-gradient-to-br from-[#8B5CF6]/14 via-[#EDE9FE]/50 to-transparent blur-3xl" />
       <div className="pointer-events-none absolute bottom-10 left-[5%] h-[320px] w-[320px] rounded-full bg-gradient-to-tr from-[#EDE9FE]/70 via-indigo-100/25 to-transparent blur-3xl" />
 

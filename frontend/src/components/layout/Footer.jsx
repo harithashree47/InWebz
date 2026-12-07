@@ -1,6 +1,8 @@
 import React from 'react';
 import { Mail, Phone, MapPin } from 'lucide-react';
 import Logo from '../common/Logo';
+import FadeIn from '../common/FadeIn';
+import { useInView } from '../../hooks/useInView';
 import { LinkedinIcon, GithubIcon } from '../common/SocialIcons';
 
 // Instagram Icon
@@ -24,9 +26,55 @@ function YoutubeIcon({ className = 'h-5 w-5' }) {
 }
 
 export default function Footer() {
+  const { ref: wordmarkRef, inView: wordmarkInView } = useInView({ threshold: 0.15 });
+
   return (
-    <footer className="relative bg-[#0a0e1a] border-t border-slate-800/80 pt-16 pb-12 overflow-hidden text-white w-full">
-      {/* Radiant ambient purple aura (from FinalCta) */}
+    <footer className="relative bg-[#0a0e1a] pt-24 sm:pt-28 pb-0 overflow-hidden text-white w-full">
+      {/* Flowing Liquid / Spilled River Wave Top Edge */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-0 w-full h-16 sm:h-20 overflow-hidden bg-[#f8f9fc] z-10"
+      >
+        {/* Back Translucent Violet Liquid Layer */}
+        <svg
+          viewBox="0 0 2880 120"
+          preserveAspectRatio="none"
+          className="animate-liquid-slow absolute bottom-0 left-0 w-[200%] h-full"
+        >
+          <path
+            d="M0,52 C240,104 480,4 720,52 C960,100 1200,8 1440,52 C1680,104 1920,4 2160,52 C2400,100 2640,8 2880,52 L2880,120 L0,120 Z"
+            fill="#8B5CF6"
+            fillOpacity="0.22"
+          />
+        </svg>
+
+        {/* Mid Translucent Indigo Liquid Layer */}
+        <svg
+          viewBox="0 0 2880 120"
+          preserveAspectRatio="none"
+          className="animate-liquid-fast absolute bottom-0 left-0 w-[200%] h-full"
+        >
+          <path
+            d="M0,66 C260,18 500,106 720,64 C940,22 1180,108 1440,66 C1700,18 1940,106 2160,64 C2380,22 2620,108 2880,66 L2880,120 L0,120 Z"
+            fill="#6366F1"
+            fillOpacity="0.18"
+          />
+        </svg>
+
+        {/* Foreground Dark Obsidian Liquid Crest */}
+        <svg
+          viewBox="0 0 2880 120"
+          preserveAspectRatio="none"
+          className="animate-liquid-slow absolute -bottom-px left-0 w-[200%] h-[88%]"
+        >
+          <path
+            d="M0,58 C240,12 480,104 720,58 C960,12 1200,104 1440,58 C1680,12 1920,104 2160,58 C2400,12 2640,104 2880,58 L2880,120 L0,120 Z"
+            fill="#0a0e1a"
+          />
+        </svg>
+      </div>
+
+      {/* Radiant ambient purple aura */}
       <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-[#8B5CF6]/15 rounded-full blur-[140px]" />
 
       {/* Full width container */}
@@ -34,7 +82,7 @@ export default function Footer() {
         {/* Main Columns Grid - High contrast, prominent, clean */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-slate-800/80">
           {/* Column 1: Brand Info */}
-          <div className="lg:col-span-5 space-y-4">
+          <FadeIn variant="fade-down" delayMs={0} className="lg:col-span-5 space-y-4">
             <Logo theme="dark" size="md" />
 
             <div className="text-sm font-bold tracking-wider text-[#a78bfa] uppercase pt-2">
@@ -44,10 +92,10 @@ export default function Footer() {
             <p className="text-base text-slate-300 leading-relaxed max-w-md font-normal">
               Inwebzz Software Solutions — engineering meaningful digital experiences through innovation, creativity and technology.
             </p>
-          </div>
+          </FadeIn>
 
           {/* Column 2: Quick Links */}
-          <div className="lg:col-span-2 space-y-4">
+          <FadeIn variant="fade-down" delayMs={100} className="lg:col-span-2 space-y-4">
             <h4 className="text-base font-bold text-white font-heading tracking-tight">
               Quick Links
             </h4>
@@ -78,10 +126,10 @@ export default function Footer() {
                 </a>
               </li>
             </ul>
-          </div>
+          </FadeIn>
 
           {/* Column 3: Services */}
-          <div className="lg:col-span-2 space-y-4">
+          <FadeIn variant="fade-down" delayMs={180} className="lg:col-span-2 space-y-4">
             <h4 className="text-base font-bold text-white font-heading tracking-tight">
               Services
             </h4>
@@ -112,10 +160,10 @@ export default function Footer() {
                 </a>
               </li>
             </ul>
-          </div>
+          </FadeIn>
 
           {/* Column 4: Contact & Socials */}
-          <div className="lg:col-span-3 space-y-4">
+          <FadeIn variant="fade-down" delayMs={260} className="lg:col-span-3 space-y-4">
             <h4 className="text-base font-bold text-white font-heading tracking-tight">
               Connect With Us
             </h4>
@@ -180,11 +228,11 @@ export default function Footer() {
                 </a>
               </div>
             </div>
-          </div>
+          </FadeIn>
         </div>
 
         {/* Bottom Bar: Copyright & Tagline */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-sm font-medium text-slate-400 gap-3">
+        <div className="pt-8 pb-6 flex flex-col sm:flex-row items-center justify-between text-sm font-medium text-slate-400 gap-3">
           <div>
             © 2026 Inwebzz Software Solutions. All Rights Reserved.
           </div>
@@ -192,6 +240,75 @@ export default function Footer() {
             Designed With Intent. Built With Innovation.
           </div>
         </div>
+      </div>
+
+      {/* Oversized Liquid-Filled Editorial Footer Wordmark (fills & flows on scroll) */}
+      <div
+        ref={wordmarkRef}
+        aria-hidden="true"
+        className="relative z-10 w-full overflow-hidden select-none pointer-events-none pt-2"
+      >
+        <svg viewBox="0 0 1200 220" className="w-full h-auto block">
+          <defs>
+            <clipPath id="inwebzzTextClip">
+              <text
+                x="600"
+                y="196"
+                textAnchor="middle"
+                className="font-heading font-extrabold uppercase"
+                style={{ fontSize: '215px', letterSpacing: '-0.04em' }}
+              >
+                INWEBZZ
+              </text>
+            </clipPath>
+            <linearGradient id="riverTextGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#c4b5fd" stopOpacity="0.45" />
+              <stop offset="45%" stopColor="#8B5CF6" stopOpacity="0.4" />
+              <stop offset="100%" stopColor="#4f46e5" stopOpacity="0.25" />
+            </linearGradient>
+          </defs>
+
+          {/* Subtle Ghosted Letter Outline */}
+          <text
+            x="600"
+            y="196"
+            textAnchor="middle"
+            fill="rgba(255, 255, 255, 0.05)"
+            stroke="rgba(167, 139, 250, 0.18)"
+            strokeWidth="1.2"
+            className="font-heading font-extrabold uppercase"
+            style={{ fontSize: '215px', letterSpacing: '-0.04em' }}
+          >
+            INWEBZZ
+          </text>
+
+          {/* Flowing Liquid River Clipped Inside INWEBZZ Letters */}
+          <g clipPath="url(#inwebzzTextClip)">
+            <g
+              className="transition-transform duration-[1500ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+              style={{
+                transform: wordmarkInView ? 'translateY(0px)' : 'translateY(190px)',
+              }}
+            >
+              {/* Back Flowing Wave */}
+              <g className="animate-liquid-fast">
+                <path
+                  d="M0,78 C200,118 400,38 600,78 C800,118 1000,38 1200,78 C1400,118 1600,38 1800,78 C2000,118 2200,38 2400,78 L2400,240 L0,240 Z"
+                  fill="#a78bfa"
+                  fillOpacity="0.24"
+                />
+              </g>
+
+              {/* Front Flowing River Wave */}
+              <g className="animate-liquid-slow">
+                <path
+                  d="M0,92 C200,52 400,132 600,92 C800,52 1000,132 1200,92 C1400,52 1600,132 1800,92 C2000,52 2200,132 2400,92 L2400,240 L0,240 Z"
+                  fill="url(#riverTextGrad)"
+                />
+              </g>
+            </g>
+          </g>
+        </svg>
       </div>
     </footer>
   );

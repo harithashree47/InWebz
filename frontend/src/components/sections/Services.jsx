@@ -65,23 +65,33 @@ const SERVICES = [
 
 export default function Services({ onSelectService }) {
   return (
-    <section id="services" className="relative pt-24 sm:pt-32 pb-20 sm:pb-28 overflow-hidden bg-[#f4f5f7] w-full">
-      {/* Repeating Scalloped Wave Top Divider (matches Impact bottom wave) */}
-      <div className="pointer-events-none absolute -top-px left-0 w-full h-7 overflow-hidden leading-none">
-        <svg className="w-full h-full block" aria-hidden="true">
-          <defs>
-            <pattern id="servicesTopScallopWave" width="64" height="29" patternUnits="userSpaceOnUse">
-              <path
-                d="M0,0 L0,15 Q16,29 32,15 Q48,1 64,15 L64,0 Z"
-                fill="#ffffff"
-              />
-            </pattern>
-          </defs>
-          <rect width="100%" height="29" fill="url(#servicesTopScallopWave)" />
+    <section id="services" className="relative pt-24 sm:pt-32 pb-24 sm:pb-32 overflow-hidden bg-[#f4f1ea] w-full">
+      {/* Crumpled Paper Background Texture */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[url('/hero-crumpled-bg.jpg')] bg-cover bg-center bg-no-repeat opacity-75"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#faf8f4]/55 via-white/35 to-[#faf8f4]/60"
+      />
+
+      {/* Torn Paper Top Edge Divider */}
+      <div className="pointer-events-none absolute -top-px left-0 w-full overflow-hidden leading-none z-10">
+        <svg
+          viewBox="0 0 1440 48"
+          preserveAspectRatio="none"
+          className="w-full h-9 sm:h-12 block drop-shadow-[0_3px_4px_rgba(15,23,42,0.08)]"
+          aria-hidden="true"
+        >
+          <path
+            d="M0,0 L1440,0 L1440,22 L1412,28 L1388,16 L1360,26 L1335,14 L1304,29 L1278,18 L1250,27 L1222,13 L1194,25 L1168,15 L1138,30 L1110,17 L1082,26 L1054,12 L1026,28 L998,16 L970,25 L942,14 L912,29 L884,18 L856,27 L828,13 L800,24 L772,15 L744,29 L716,16 L688,26 L660,12 L632,27 L604,17 L576,25 L548,14 L520,28 L492,16 L464,26 L436,13 L408,29 L380,17 L352,25 L324,14 L296,27 L268,16 L240,28 L212,13 L184,26 L156,15 L128,29 L100,17 L72,25 L44,14 L18,24 L0,18 Z"
+            fill="#ffffff"
+          />
         </svg>
       </div>
 
-      <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
+      <div className="relative z-10 w-full px-4 sm:px-8 lg:px-12 xl:px-16">
         {/* Section Header (centered) */}
         <FadeIn variant="fade-up" className="max-w-3xl mb-14 text-center mx-auto">
           <div className="inline-block mb-4">
@@ -134,6 +144,21 @@ export default function Services({ onSelectService }) {
             );
           })}
         </div>
+      </div>
+
+      {/* Torn Paper Bottom Edge Divider */}
+      <div className="pointer-events-none absolute -bottom-px left-0 w-full overflow-hidden leading-none z-10">
+        <svg
+          viewBox="0 0 1440 48"
+          preserveAspectRatio="none"
+          className="w-full h-9 sm:h-12 block drop-shadow-[0_-3px_4px_rgba(15,23,42,0.06)]"
+          aria-hidden="true"
+        >
+          <path
+            d="M0,48 L1440,48 L1440,26 L1410,18 L1382,30 L1354,19 L1326,31 L1298,17 L1270,29 L1242,20 L1214,32 L1186,18 L1158,28 L1130,19 L1102,31 L1074,17 L1046,29 L1018,20 L990,33 L962,18 L934,28 L906,19 L878,31 L850,17 L822,29 L794,20 L766,32 L738,18 L710,28 L682,19 L654,31 L626,17 L598,29 L570,20 L542,32 L514,18 L486,28 L458,19 L430,31 L402,17 L374,29 L346,20 L318,32 L290,18 L262,28 L234,19 L206,31 L178,17 L150,29 L122,20 L94,32 L66,18 L38,28 L14,21 L0,27 Z"
+            fill="#f8f9fc"
+          />
+        </svg>
       </div>
     </section>
   );
