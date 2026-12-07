@@ -99,6 +99,20 @@
   animation: shimmerSlide 2.6s ease-in-out infinite;
 }
 
+/* Subtle bounce animation for decorative elements */
+@keyframes bounce-slow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 4s ease-in-out infinite;
+}
+
 /* Hero Carousel Entrance & 3D Device Animations */
 @keyframes heroPhoneEnter {
   0% {
@@ -158,6 +172,21 @@
 
 .animate-hero-text {
   animation: heroTextEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes heroCornerIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(110px, 36px, 0) rotate(8deg) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+.animate-hero-corner-in {
+  animation: heroCornerIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Scrollbar */

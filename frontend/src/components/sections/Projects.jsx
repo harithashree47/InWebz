@@ -133,25 +133,27 @@ export default function Projects() {
 
         {/* Case Study Modal */}
         {selectedModalProject && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+          <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto p-4 sm:p-6">
             <div
               onClick={() => setSelectedModalProject(null)}
               className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity"
             />
-            <div className="relative w-full max-w-2xl bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200 z-10 animate-in fade-in zoom-in-95 duration-200">
+            <div className="relative z-10 w-full max-w-2xl max-h-[88vh] overflow-y-auto overscroll-contain rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-2xl">
               <button
+                type="button"
                 onClick={() => setSelectedModalProject(null)}
-                className="absolute top-6 right-6 p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+                aria-label="Close case study modal"
+                className="sticky top-0 float-right -mr-1 -mt-1 rounded-full bg-white/90 p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors cursor-pointer backdrop-blur-xs"
               >
                 <X className="h-5 w-5" />
               </button>
 
               <div className="space-y-4">
-                <span className="text-xs font-mono font-bold text-[#8B5CF6] uppercase tracking-wider">
+                <span className="inline-block pr-8 text-xs font-mono font-bold text-[#8B5CF6] uppercase tracking-wider">
                   Case Study // {selectedModalProject.categoryLabel}
                 </span>
 
-                <h3 className="text-2xl font-bold font-heading text-slate-900">
+                <h3 className="pr-8 text-2xl font-bold font-heading text-slate-900">
                   {selectedModalProject.title}
                 </h3>
 

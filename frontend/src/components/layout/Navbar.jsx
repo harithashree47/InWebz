@@ -64,8 +64,8 @@ export default function Navbar({ activeSection = 'home', onOpenContact }) {
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 w-full ${
           isScrolled
-            ? 'bg-white/95 backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.06)] py-2.5 sm:py-3 border-b border-slate-100'
-            : 'bg-white/95 backdrop-blur-sm py-3 sm:py-4 border-b border-slate-100'
+            ? 'bg-white/95 backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.06)] py-1.5 sm:py-2 border-b border-slate-100'
+            : 'bg-white/95 backdrop-blur-sm py-2 sm:py-2.5 border-b border-slate-100'
         }`}
       >
         {/* Top Gradient Scroll Progress Line - Mobile only, hidden on desktop and laptop */}
@@ -83,8 +83,8 @@ export default function Navbar({ activeSection = 'home', onOpenContact }) {
 
         <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
           <nav className="flex items-center justify-between">
-            {/* Logo with prominent size and zero background color */}
-            <Logo theme="light" size="lg" className="shrink-0" />
+            {/* Logo with clean compact size */}
+            <Logo theme="light" size="md" className="shrink-0" />
 
             {/* Desktop Nav Links - Bolder, high-contrast, clean & modern */}
             <div className="hidden lg:flex items-center gap-7 xl:gap-9">

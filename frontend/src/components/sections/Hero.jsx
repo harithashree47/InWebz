@@ -99,6 +99,16 @@ export default function Hero({ onBuildTogether }) {
         !isSplit ? 'pt-24 sm:pt-28 lg:pt-32' : 'pt-24 sm:pt-28 lg:pt-26'
       }`}
     >
+      {/* Crumpled Paper Background Image */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[url('/hero-crumpled-bg.jpg')] bg-cover bg-center bg-no-repeat opacity-45"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/75 via-[#faf8ff]/60 to-white/90"
+      />
+
       {/* Subtle Lavender Glows & Architectural Dot Grid */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#ddd6fe_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_80%_70%_at_50%_30%,#000_50%,transparent_100%)] opacity-55" />
       <div className="pointer-events-none absolute -top-24 right-[8%] h-[420px] w-[420px] rounded-full bg-gradient-to-br from-[#8B5CF6]/14 via-[#EDE9FE]/50 to-transparent blur-3xl" />
@@ -134,8 +144,11 @@ export default function Hero({ onBuildTogether }) {
                 : 'opacity-100 lg:opacity-0 lg:-translate-x-12 lg:pointer-events-none'
               }`}
           >
-            <div className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#7c3aed]">
-              {currentSlide.badge}
+            <div className="inline-block">
+              <span className="text-base sm:text-lg font-bold font-heading text-[#090e1a] tracking-tight">
+                {currentSlide.badge}
+              </span>
+              <span className="block h-[2.5px] w-24 bg-[#8B5CF6] rounded-full mt-1.5 mx-auto lg:mx-0" />
             </div>
 
             <h1 className="text-3xl sm:text-4xl xl:text-[46px] font-bold font-heading text-[#090e1a] tracking-[-0.03em] leading-[1.14]">

@@ -30,6 +30,7 @@ export default function Contact() {
     email: '',
     phone: '',
     lookingToBuild: 'Web Development',
+    referralSource: 'Instagram',
     projectDetails: '',
   });
 
@@ -45,6 +46,7 @@ export default function Contact() {
         email: '',
         phone: '',
         lookingToBuild: 'Web Development',
+        referralSource: 'Instagram',
         projectDetails: '',
       });
     }, 3500);
@@ -218,6 +220,25 @@ export default function Contact() {
                         <option>Digital Solutions</option>
                       </select>
                     </div>
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-2">
+                      How Did You Hear About Us?
+                    </label>
+                    <select
+                      value={formData.referralSource}
+                      onChange={(e) => setFormData({ ...formData, referralSource: e.target.value })}
+                      className="w-full px-4 py-3 rounded-xl bg-slate-50/60 border border-slate-200 text-slate-900 text-sm focus:outline-none focus:bg-white focus:border-[#8B5CF6] focus:ring-4 focus:ring-[#8B5CF6]/10 transition-all font-medium"
+                    >
+                      <option>Instagram</option>
+                      <option>Facebook</option>
+                      <option>LinkedIn</option>
+                      <option>WhatsApp</option>
+                      <option>Friends / Relatives</option>
+                      <option>Google Search</option>
+                      <option>Other</option>
+                    </select>
                   </div>
 
                   <div>

@@ -8,6 +8,7 @@ export default function ContactModal({ isOpen, onClose, defaultService = 'Web De
     name: '',
     email: '',
     service: defaultService,
+    referralSource: 'Instagram',
     message: '',
   });
 
@@ -19,7 +20,13 @@ export default function ContactModal({ isOpen, onClose, defaultService = 'Web De
     setTimeout(() => {
       setSubmitted(false);
       onClose();
-      setFormData({ name: '', email: '', service: defaultService, message: '' });
+      setFormData({
+        name: '',
+        email: '',
+        service: defaultService,
+        referralSource: 'Instagram',
+        message: '',
+      });
     }, 2000);
   };
 
@@ -111,6 +118,25 @@ export default function ContactModal({ isOpen, onClose, defaultService = 'Web De
                   <option>E-Commerce Solutions</option>
                   <option>Custom Software</option>
                   <option>Digital Consulting</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="text-xs font-semibold text-slate-700 block mb-1">
+                  How Did You Hear About Us?
+                </label>
+                <select
+                  value={formData.referralSource}
+                  onChange={(e) => setFormData({ ...formData, referralSource: e.target.value })}
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#ff2a5f] focus:ring-1 focus:ring-[#ff2a5f] bg-white"
+                >
+                  <option>Instagram</option>
+                  <option>Facebook</option>
+                  <option>LinkedIn</option>
+                  <option>WhatsApp</option>
+                  <option>Friends / Relatives</option>
+                  <option>Google Search</option>
+                  <option>Other</option>
                 </select>
               </div>
 
