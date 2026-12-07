@@ -4,6 +4,7 @@ import Footer from './components/layout/Footer';
 import HomePage from './pages/HomePage';
 import ContactModal from './components/sections/ContactModal';
 import ScrollToTop from './components/common/ScrollToTop';
+import FloatingSocials from './components/common/FloatingSocials';
 import { useScrollSpy } from './hooks/useScrollSpy';
 
 const SECTION_IDS = [
@@ -41,7 +42,8 @@ export default function App() {
         onClose={() => setIsNavContactOpen(false)}
       />
 
-      {/* Floating Scroll to Top Button */}
+      {/* Floating Social Links & Scroll to Top Button */}
+      <FloatingSocials />
       <ScrollToTop />
     </div>
   );
