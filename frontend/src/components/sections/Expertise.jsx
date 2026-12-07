@@ -1,7 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import React from 'react';
 
-const TECH_TOOLS = [
+const FRONTEND_TOOLS = [
   {
     name: 'HTML5',
     logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg',
@@ -15,17 +14,24 @@ const TECH_TOOLS = [
     logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg',
   },
   {
-    name: 'Bootstrap',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg',
+    name: 'TypeScript',
+    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg',
+  },
+  {
+    name: 'React.js',
+    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg',
   },
   {
     name: 'Tailwind CSS',
     logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg',
   },
   {
-    name: 'React.js',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg',
+    name: 'Bootstrap',
+    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg',
   },
+];
+
+const BACKEND_TOOLS = [
   {
     name: 'Node.js',
     logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg',
@@ -52,35 +58,43 @@ const TECH_TOOLS = [
   },
 ];
 
+function TechMarqueeRow({ items, direction = 'left' }) {
+  // Repeat each half so it always spans wider than any viewport
+  const halfTrack = [...items, ...items];
+  const animationClass = direction === 'left' ? 'animate-marquee-left' : 'animate-marquee-right';
+
+  const renderHalf = (halfKey) => (
+    <div className="flex shrink-0 items-center gap-5 sm:gap-6 pr-5 sm:pr-6">
+      {halfTrack.map((tech, idx) => (
+        <div
+          key={`${halfKey}-${tech.name}-${idx}`}
+          className="w-36 sm:w-40 shrink-0 bg-white rounded-3xl py-6 px-4 border border-slate-100 shadow-[0_18px_24px_-10px_rgba(15,23,42,0.14),0_4px_10px_-4px_rgba(15,23,42,0.05)] hover:-translate-y-1.5 hover:border-violet-200 hover:shadow-[0_24px_32px_-10px_rgba(139,92,246,0.25),0_8px_16px_-4px_rgba(15,23,42,0.08)] transition-all duration-300 flex flex-col items-center justify-center gap-3 group"
+        >
+          <img
+            src={tech.logo}
+            alt={tech.name}
+            loading="lazy"
+            className="w-12 h-12 sm:w-14 sm:h-14 object-contain group-hover:scale-110 transition-transform duration-300"
+          />
+          <span className="text-xs sm:text-sm font-bold text-slate-700">
+            {tech.name}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+
+  return (
+    <div className="group/marquee relative w-full overflow-hidden py-4 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+      <div className={`flex w-max ${animationClass} group-hover/marquee:[animation-play-state:paused]`}>
+        {renderHalf('a')}
+        {renderHalf('b')}
+      </div>
+    </div>
+  );
+}
+
 export default function Expertise() {
-  const trackRef = useRef(null);
-  const [isPaused, setIsPaused] = useState(false);
-
-  useEffect(() => {
-    const el = trackRef.current;
-    if (!el || isPaused) return undefined;
-
-    let rafId;
-    const step = () => {
-      el.scrollLeft += 0.7;
-      if (el.scrollLeft >= el.scrollWidth / 2) {
-        el.scrollLeft = 0;
-      }
-      rafId = requestAnimationFrame(step);
-    };
-    rafId = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(rafId);
-  }, [isPaused]);
-
-  const scrollByStep = (direction) => {
-    const el = trackRef.current;
-    if (!el) return;
-    const amount = 260;
-    if (direction < 0 && el.scrollLeft <= 10) {
-      el.scrollLeft = el.scrollWidth / 2;
-    }
-    el.scrollBy({ left: direction * amount, behavior: 'smooth' });
-  };
 
   return (
     <section
@@ -133,54 +147,10 @@ export default function Expertise() {
           </p>
         </div>
 
-        {/* Continuous Horizontal Carousel with Left/Right Arrows */}
-        <div
-          className="relative w-full px-1 sm:px-5"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-        >
-          {/* Left Arrow */}
-          <button
-            type="button"
-            onClick={() => scrollByStep(-1)}
-            aria-label="Scroll technologies left"
-            className="hidden sm:flex absolute left-0 top-1/2 -translate-y-1/2 z-20 h-10 w-10 rounded-full bg-white border border-slate-200/80 shadow-md text-slate-600 hover:text-[#8B5CF6] hover:border-violet-200 items-center justify-center transition-all cursor-pointer"
-          >
-            <ChevronLeft className="h-5 w-5" />
-          </button>
-
-          {/* Smooth Scrolling Track */}
-          <div
-            ref={trackRef}
-            className="flex gap-5 sm:gap-6 overflow-x-auto py-5 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            {[...TECH_TOOLS, ...TECH_TOOLS].map((tech, idx) => (
-              <div
-                key={`${tech.name}-${idx}`}
-                className="w-36 sm:w-40 shrink-0 bg-white rounded-3xl py-6 px-4 border border-white shadow-[0_18px_24px_-10px_rgba(15,23,42,0.22),0_4px_10px_-4px_rgba(15,23,42,0.06)] hover:-translate-y-1.5 hover:shadow-[0_24px_32px_-10px_rgba(139,92,246,0.28),0_8px_16px_-4px_rgba(15,23,42,0.08)] transition-all duration-300 flex flex-col items-center justify-center gap-3 group"
-              >
-                <img
-                  src={tech.logo}
-                  alt={tech.name}
-                  loading="lazy"
-                  className="w-12 h-12 sm:w-14 sm:h-14 object-contain group-hover:scale-110 transition-transform duration-300"
-                />
-                <span className="text-xs sm:text-sm font-bold text-slate-700">
-                  {tech.name}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          {/* Right Arrow */}
-          <button
-            type="button"
-            onClick={() => scrollByStep(1)}
-            aria-label="Scroll technologies right"
-            className="hidden sm:flex absolute right-0 top-1/2 -translate-y-1/2 z-20 h-10 w-10 rounded-full bg-white border border-slate-200/80 shadow-md text-slate-600 hover:text-[#8B5CF6] hover:border-violet-200 items-center justify-center transition-all cursor-pointer"
-          >
-            <ChevronRight className="h-5 w-5" />
-          </button>
+        {/* Dual Opposing Auto-Scroll Tech Pills */}
+        <div className="space-y-3 sm:space-y-4">
+          <TechMarqueeRow items={FRONTEND_TOOLS} direction="left" />
+          <TechMarqueeRow items={BACKEND_TOOLS} direction="right" />
         </div>
       </div>
     </section>

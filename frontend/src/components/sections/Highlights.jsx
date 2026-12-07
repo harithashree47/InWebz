@@ -105,37 +105,34 @@ export default function Highlights() {
         </FadeIn>
       </div>
 
-      {/* Borderless Full-Width Horizontal Numbers Strip */}
-      <FadeIn delay={2}>
-        <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 grid grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
-          {STATS.map((stat, idx) => {
-            const Icon = stat.Icon;
-            const rawCount = counts[idx];
-            const hasPlus = rawCount.endsWith('+');
-            const numericPart = hasPlus ? rawCount.slice(0, -1) : rawCount;
-            return (
-              <div
-                key={idx}
-                className="py-4 flex items-center justify-center gap-4 group"
-              >
+      {/* Staggered AOS-style Impact Cards */}
+      <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+        {STATS.map((stat, idx) => {
+          const Icon = stat.Icon;
+          const rawCount = counts[idx];
+          const hasPlus = rawCount.endsWith('+');
+          const numericPart = hasPlus ? rawCount.slice(0, -1) : rawCount;
+          return (
+            <FadeIn key={idx} variant="zoom-in" delayMs={idx * 100} className="h-full">
+              <div className="h-full rounded-2xl bg-white/95 border border-slate-200/75 p-6 shadow-[0_14px_30px_-14px_rgba(15,23,42,0.12)] hover:-translate-y-1.5 hover:border-violet-200 hover:shadow-[0_20px_38px_-12px_rgba(139,92,246,0.22)] transition-all duration-300 flex items-center gap-4 group">
                 <div className="h-12 w-12 rounded-2xl bg-violet-50 text-[#8B5CF6] flex items-center justify-center shrink-0 group-hover:bg-[#8B5CF6] group-hover:text-white transition-all duration-300">
                   <Icon className="h-6 w-6 stroke-[1.8]" />
                 </div>
 
                 <div className="text-left">
-                  <div className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold font-heading tracking-tight text-[#090e1a] tabular-nums leading-none">
+                  <div className="text-3xl sm:text-4xl font-extrabold font-heading tracking-tight text-[#090e1a] tabular-nums leading-none">
                     {numericPart}
                     {hasPlus && <span className="text-[#8B5CF6]">+</span>}
                   </div>
-                  <div className="text-xs sm:text-sm font-medium text-slate-500 mt-1.5 leading-snug">
+                  <div className="text-xs sm:text-sm font-semibold text-slate-600 mt-1.5 leading-snug">
                     {stat.label}
                   </div>
                 </div>
               </div>
-            );
-          })}
-        </div>
-      </FadeIn>
+            </FadeIn>
+          );
+        })}
+      </div>
     </section>
   );
 }

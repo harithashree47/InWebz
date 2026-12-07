@@ -80,10 +80,14 @@ export default function Contact() {
         </FadeIn>
 
         {/* Unified Executive Split Card */}
-        <FadeIn delay={2}>
+        <FadeIn variant="zoom-in" delay={1}>
           <div className="max-w-6xl mx-auto rounded-3xl bg-white border border-slate-200/75 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.12)] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
             {/* Left Panel: Dark Obsidian Contact Info */}
-            <div className="lg:col-span-5 relative bg-gradient-to-br from-[#0c1222] via-[#090e1a] to-[#131b2e] p-8 sm:p-10 text-white flex flex-col justify-between overflow-hidden">
+            <FadeIn
+              variant="fade-right"
+              delayMs={120}
+              className="lg:col-span-5 relative bg-gradient-to-br from-[#0c1222] via-[#090e1a] to-[#131b2e] p-8 sm:p-10 text-white flex flex-col justify-between overflow-hidden"
+            >
               {/* Subtle Matrix Grid & Violet Glow */}
               <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#8B5CF6_1px,transparent_1px)] [background-size:20px_20px] opacity-15" />
               <div className="pointer-events-none absolute -bottom-20 -right-20 w-64 h-64 rounded-full bg-[#8B5CF6]/20 blur-3xl" />
@@ -99,7 +103,7 @@ export default function Contact() {
                 </div>
 
                 <div className="space-y-5">
-                  {CONTACT_CHANNELS.map((item) => {
+                  {CONTACT_CHANNELS.map((item, idx) => {
                     const Icon = item.Icon;
                     const content = (
                       <div className="flex items-center gap-4 group">
@@ -117,12 +121,16 @@ export default function Contact() {
                       </div>
                     );
 
-                    return item.href ? (
-                      <a key={item.label} href={item.href} className="block">
-                        {content}
-                      </a>
-                    ) : (
-                      <div key={item.label}>{content}</div>
+                    return (
+                      <FadeIn key={item.label} variant="fade-up" delayMs={180 + idx * 90}>
+                        {item.href ? (
+                          <a href={item.href} className="block">
+                            {content}
+                          </a>
+                        ) : (
+                          <div>{content}</div>
+                        )}
+                      </FadeIn>
                     );
                   })}
                 </div>
@@ -139,10 +147,10 @@ export default function Contact() {
                   Free Consultation
                 </span>
               </div>
-            </div>
+            </FadeIn>
 
             {/* Right Panel: Clean Modern SaaS Form */}
-            <div className="lg:col-span-7 p-8 sm:p-10 bg-white">
+            <FadeIn variant="fade-left" delayMs={180} className="lg:col-span-7 p-8 sm:p-10 bg-white">
               {submitted ? (
                 <div className="h-full min-h-[340px] flex flex-col items-center justify-center text-center space-y-4 py-8">
                   <div className="h-16 w-16 rounded-full bg-violet-50 text-[#8B5CF6] flex items-center justify-center">
@@ -267,7 +275,7 @@ export default function Contact() {
                   </div>
                 </form>
               )}
-            </div>
+            </FadeIn>
           </div>
         </FadeIn>
       </div>

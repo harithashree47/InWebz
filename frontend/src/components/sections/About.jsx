@@ -36,8 +36,10 @@ export default function About({ onDiscoverStory }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left Column: Editorial Studio Photography + Floating Trust Card */}
           <div
-            className={`lg:col-span-6 transition-all duration-[950ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-              inView ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'
+            className={`lg:col-span-6 transition-all duration-[1000ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              inView
+                ? 'opacity-100 translate-y-0 scale-100'
+                : 'opacity-0 translate-y-10 scale-95'
             }`}
           >
             <div className="relative mx-auto max-w-xl pb-6 sm:pb-8">
@@ -47,7 +49,9 @@ export default function About({ onDiscoverStory }) {
                     src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=85"
                     alt="Inwebzz engineering and design team collaborating"
                     loading="lazy"
-                    className="w-full h-[320px] sm:h-[400px] object-cover object-top block transition-transform duration-700 hover:scale-[1.03]"
+                    className={`w-full h-[320px] sm:h-[400px] object-cover object-top block transition-all duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03] ${
+                      inView ? 'scale-100 blur-0' : 'scale-110 blur-[2px]'
+                    }`}
                   />
                 </div>
               </div>
@@ -55,9 +59,11 @@ export default function About({ onDiscoverStory }) {
               {/* Floating Frosted Glass Credential Badge */}
               <div
                 className={`mt-4 sm:mt-0 sm:absolute sm:-bottom-2 sm:right-6 flex items-center gap-3.5 rounded-2xl border border-violet-200/80 bg-white/95 px-4 py-3.5 shadow-[0_20px_45px_-12px_rgba(139,92,246,0.22)] backdrop-blur-xl transition-all duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+                  inView
+                    ? 'opacity-100 translate-y-0 scale-100'
+                    : 'opacity-0 translate-y-8 scale-90'
                 }`}
-                style={{ transitionDelay: '220ms' }}
+                style={{ transitionDelay: '320ms' }}
               >
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#8B5CF6] to-[#6366F1] text-white shadow-sm">
                   <ShieldCheck className="h-5 w-5" />

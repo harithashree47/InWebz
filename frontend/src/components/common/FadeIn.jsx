@@ -1,15 +1,46 @@
 import { useInView } from '../../hooks/useInView';
 
+const VARIANT_CLASSES = {
+  'fade-up': {
+    hidden: 'opacity-0 translate-y-8',
+    visible: 'opacity-100 translate-y-0',
+  },
+  'fade-right': {
+    hidden: 'opacity-0 -translate-x-8',
+    visible: 'opacity-100 translate-x-0',
+  },
+  'fade-left': {
+    hidden: 'opacity-0 translate-x-8',
+    visible: 'opacity-100 translate-x-0',
+  },
+  'zoom-in': {
+    hidden: 'opacity-0 translate-y-6 scale-95',
+    visible: 'opacity-100 translate-y-0 scale-100',
+  },
+};
+
 /**
- * Lite AOS-style fade-up wrapper.
- * delay: 1-6 maps to reveal-delay-1..6 (100ms-600ms stagger)
+ * AOS-style scroll-reveal wrapper.
+ * Supports variants: 'fade-up' | 'fade-right' | 'fade-left' | 'zoom-in'.
  */
-export default function FadeIn({ children, className = '', delay = 0 }) {
+export default function FadeIn({
+  children,
+  className = '',
+  delay = 0,
+  delayMs,
+  variant = 'fade-up',
+}) {
   const { ref, inView } = useInView({ threshold: 0.1 });
+  const styles = VARIANT_CLASSES[variant] || VARIANT_CLASSES['fade-up'];
+  const computedDelay = delayMs !== undefined ? `${delayMs}ms` : delay ? `${delay * 100}ms` : undefined;
+
   return (
     <div
       ref={ref}
-      className={`reveal ${inView ? 'visible' : ''} ${delay ? `reveal-delay-${delay}` : ''} ${className}`}
+      style={computedDelay ? { transitionDelay: computedDelay } : undefined}
+      className={`transition-all duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        inView ? styles.visible : styles.hidden
+      } ${className}`}
     >
       {children}
     </div>

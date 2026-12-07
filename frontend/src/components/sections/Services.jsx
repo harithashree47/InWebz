@@ -9,6 +9,7 @@ import {
   Rocket,
   ArrowRight,
 } from 'lucide-react';
+import FadeIn from '../common/FadeIn';
 
 const SERVICES = [
   {
@@ -82,7 +83,7 @@ export default function Services({ onSelectService }) {
 
       <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
         {/* Section Header (centered) */}
-        <div className="max-w-3xl mb-14 text-center mx-auto">
+        <FadeIn variant="fade-up" className="max-w-3xl mb-14 text-center mx-auto">
           <div className="inline-block mb-4">
             <span className="text-base sm:text-lg font-bold font-heading text-[#090e1a] tracking-tight">
               What We Do Best
@@ -100,35 +101,36 @@ export default function Services({ onSelectService }) {
           <p className="text-sm sm:text-base text-slate-600 font-normal leading-relaxed mt-4 max-w-xl mx-auto">
             We combine creative thinking with technical expertise to deliver digital solutions that solve real challenges and unlock new opportunities.
           </p>
-        </div>
+        </FadeIn>
 
-        {/* 7 Services Grid (matching Impact card style & shadow) */}
+        {/* 7 Services Grid with Staggered AOS Card Reveals */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7">
-          {SERVICES.map((srv) => {
+          {SERVICES.map((srv, idx) => {
             const Icon = srv.icon;
             return (
-              <div
-                key={srv.id}
-                onClick={() => onSelectService && onSelectService(srv)}
-                className="bg-white rounded-3xl p-7 border border-white shadow-[0_18px_24px_-10px_rgba(15,23,42,0.22),0_4px_10px_-4px_rgba(15,23,42,0.06)] hover:-translate-y-1.5 hover:shadow-[0_24px_32px_-10px_rgba(139,92,246,0.28),0_8px_16px_-4px_rgba(15,23,42,0.08)] transition-all duration-300 flex flex-col justify-between cursor-pointer group"
-              >
-                <div>
-                  <Icon className={`h-8 w-8 stroke-[1.6] mb-4 group-hover:scale-110 transition-transform duration-300 ${srv.iconColor}`} />
+              <FadeIn key={srv.id} variant="zoom-in" delayMs={idx * 80} className="h-full">
+                <div
+                  onClick={() => onSelectService && onSelectService(srv)}
+                  className="h-full bg-white rounded-3xl p-7 border border-white shadow-[0_18px_24px_-10px_rgba(15,23,42,0.22),0_4px_10px_-4px_rgba(15,23,42,0.06)] hover:-translate-y-1.5 hover:shadow-[0_24px_32px_-10px_rgba(139,92,246,0.28),0_8px_16px_-4px_rgba(15,23,42,0.08)] transition-all duration-300 flex flex-col justify-between cursor-pointer group"
+                >
+                  <div>
+                    <Icon className={`h-8 w-8 stroke-[1.6] mb-4 group-hover:scale-110 transition-transform duration-300 ${srv.iconColor}`} />
 
-                  <h3 className="text-lg sm:text-xl font-bold font-heading text-[#090e1a] group-hover:text-[#8B5CF6] transition-colors mb-2">
-                    {srv.title}
-                  </h3>
+                    <h3 className="text-lg sm:text-xl font-bold font-heading text-[#090e1a] group-hover:text-[#8B5CF6] transition-colors mb-2">
+                      {srv.title}
+                    </h3>
 
-                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-medium">
-                    {srv.description}
-                  </p>
+                    <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-medium">
+                      {srv.description}
+                    </p>
+                  </div>
+
+                  <div className="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#8B5CF6] group-hover:translate-x-1 transition-transform">
+                    <span>Learn More</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </div>
                 </div>
-
-                <div className="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#8B5CF6] group-hover:translate-x-1 transition-transform">
-                  <span>Learn More</span>
-                  <ArrowRight className="h-4 w-4" />
-                </div>
-              </div>
+              </FadeIn>
             );
           })}
         </div>
