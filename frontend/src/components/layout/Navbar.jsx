@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
 import Logo from '../common/Logo';
 import Button from '../common/Button';
-import OfferTopBar from './OfferTopBar';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
@@ -65,18 +64,10 @@ export default function Navbar({ activeSection = 'home', onOpenContact }) {
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 w-full ${
           isScrolled
-            ? 'bg-white/95 backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.06)] border-b border-slate-100'
-            : 'bg-white/95 backdrop-blur-sm border-b border-slate-100'
+            ? 'bg-white/95 backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.06)] py-2.5 sm:py-3 border-b border-slate-100'
+            : 'bg-white/95 backdrop-blur-sm py-3 sm:py-4 border-b border-slate-100'
         }`}
       >
-        {/* Modern Scrolling Offers Top Bar (Left to Right) */}
-        <OfferTopBar onOpenContact={onOpenContact} />
-
-        <div
-          className={`relative w-full transition-all duration-300 ${
-            isScrolled ? 'py-2.5 sm:py-3' : 'py-3 sm:py-4'
-          }`}
-        >
         {/* Top Gradient Scroll Progress Line - Mobile only, hidden on desktop and laptop */}
         <div className="absolute top-0 left-0 right-0 h-[2.5px] bg-transparent overflow-hidden pointer-events-none lg:hidden">
           <div
@@ -171,7 +162,6 @@ export default function Navbar({ activeSection = 'home', onOpenContact }) {
               </button>
             </div>
           </nav>
-        </div>
         </div>
       </header>
 

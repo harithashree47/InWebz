@@ -6,7 +6,7 @@ import {
   ShoppingCart,
   Cpu,
   Layers,
-  Sparkles,
+  Rocket,
   ArrowRight,
 } from 'lucide-react';
 
@@ -57,7 +57,7 @@ const SERVICES = [
     id: 'digital-solutions',
     title: 'Digital Solutions',
     description: 'Technology-driven solutions to innovate and thrive digitally.',
-    icon: Sparkles,
+    icon: Rocket,
     iconColor: 'text-rose-500',
   },
 ];
