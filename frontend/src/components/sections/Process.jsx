@@ -6,29 +6,29 @@ import { useInView } from '../../hooks/useInView';
 const PROCESS_STEPS = [
   {
     step: '01',
-    title: 'Discover & Align',
-    description: 'Align on goals, scope, and timeline with clarity.',
+    title: 'Share Your Idea',
+    description: 'We listen to your goals, timeline, and what you need built.',
     Icon: MessageSquare,
     offsetClass: 'lg:mt-0',
   },
   {
     step: '02',
-    title: 'Design & Architect',
-    description: 'Craft intuitive UI/UX and scalable system architecture.',
+    title: 'Plan & Design',
+    description: 'We map out the pages and create a clean, easy-to-use design.',
     Icon: PenTool,
     offsetClass: 'lg:mt-12',
   },
   {
     step: '03',
-    title: 'Build & Iterate',
-    description: 'Ship clean code in fast sprints with weekly demos.',
+    title: 'Build & Review',
+    description: 'We build your project step by step and share regular updates.',
     Icon: Code2,
     offsetClass: 'lg:mt-0',
   },
   {
     step: '04',
     title: 'Launch & Support',
-    description: 'Deploy smoothly and scale with ongoing support.',
+    description: 'We launch your project smoothly and help whenever you need us.',
     Icon: Rocket,
     offsetClass: 'lg:mt-12',
   },
@@ -358,35 +358,35 @@ export default function Process() {
                       <Icon className="h-6 w-6 stroke-[1.7]" />
                       {isCompleted ? (
                         <span
-                          title="Coin Collected"
+                          title="Completed"
                           className="animate-coin-rise absolute -top-5 left-1/2 -translate-x-1/2 h-8 w-8 drop-shadow-[0_6px_12px_rgba(217,119,6,0.45)] flex items-center justify-center"
                         >
                           <svg viewBox="0 0 36 36" className="h-8 w-8" fill="none">
                             <defs>
-                              <linearGradient id={`coinEdge-${idx}`} x1="0" y1="0" x2="1" y2="1">
+                              <linearGradient id={`tickEdge-${idx}`} x1="0" y1="0" x2="1" y2="1">
                                 <stop offset="0%" stopColor="#B45309" />
                                 <stop offset="100%" stopColor="#78350F" />
                               </linearGradient>
-                              <radialGradient id={`coinFace-${idx}`} cx="35%" cy="30%" r="70%">
+                              <radialGradient id={`tickFace-${idx}`} cx="35%" cy="30%" r="70%">
                                 <stop offset="0%" stopColor="#FEF9C3" />
                                 <stop offset="35%" stopColor="#FACC15" />
                                 <stop offset="78%" stopColor="#EAB308" />
                                 <stop offset="100%" stopColor="#CA8A04" />
                               </radialGradient>
-                              <linearGradient id={`coinRim-${idx}`} x1="0" y1="0" x2="0" y2="1">
+                              <linearGradient id={`tickRim-${idx}`} x1="0" y1="0" x2="0" y2="1">
                                 <stop offset="0%" stopColor="#FEF08A" />
                                 <stop offset="100%" stopColor="#B45309" />
                               </linearGradient>
                             </defs>
-                            {/* 3D Coin Thickness / Bottom Rim */}
-                            <circle cx="18" cy="19.5" r="14" fill={`url(#coinEdge-${idx})`} />
-                            {/* Main Gold Coin Face */}
+                            {/* 3D Medallion Thickness / Bottom Rim */}
+                            <circle cx="18" cy="19.5" r="14" fill={`url(#tickEdge-${idx})`} />
+                            {/* Main Face */}
                             <circle
                               cx="18"
                               cy="17"
                               r="14"
-                              fill={`url(#coinFace-${idx})`}
-                              stroke={`url(#coinRim-${idx})`}
+                              fill={`url(#tickFace-${idx})`}
+                              stroke={`url(#tickRim-${idx})`}
                               strokeWidth="1.5"
                             />
                             {/* Milled Inner Ring */}
@@ -410,19 +410,21 @@ export default function Process() {
                               strokeOpacity="0.65"
                               strokeWidth="0.8"
                             />
-                            {/* Embossed Center Emblem */}
+                            {/* Embossed Center Tick Mark */}
                             <path
-                              d="M 18 11.2 V 22.8 M 20.6 13.8 C 20.6 12.5 19.4 12 18 12 C 16.5 12 15.5 12.7 15.5 13.8 C 15.5 15.1 16.8 15.6 18 16 C 19.3 16.4 20.6 16.9 20.6 18.3 C 20.6 19.6 19.5 20.3 18 20.3 C 16.5 20.3 15.4 19.6 15.4 18.4"
+                              d="M 12.6 17.4 L 16.2 21 L 23.6 13.4"
                               stroke="#92400E"
-                              strokeWidth="1.7"
+                              strokeWidth="2.3"
                               strokeLinecap="round"
+                              strokeLinejoin="round"
                             />
                             <path
-                              d="M 18 11.2 V 22.8 M 20.6 13.8 C 20.6 12.5 19.4 12 18 12 C 16.5 12 15.5 12.7 15.5 13.8 C 15.5 15.1 16.8 15.6 18 16 C 19.3 16.4 20.6 16.9 20.6 18.3 C 20.6 19.6 19.5 20.3 18 20.3 C 16.5 20.3 15.4 19.6 15.4 18.4"
+                              d="M 12.6 17.4 L 16.2 21 L 23.6 13.4"
                               stroke="#FEF9C3"
                               strokeOpacity="0.6"
-                              strokeWidth="0.8"
+                              strokeWidth="0.9"
                               strokeLinecap="round"
+                              strokeLinejoin="round"
                               transform="translate(-0.4, -0.4)"
                             />
                             {/* Specular Glint */}

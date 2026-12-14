@@ -1,107 +1,315 @@
-import React from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 
-const FRONTEND_TOOLS = [
+const TECH_STACK = [
   {
     name: 'HTML5',
+    category: 'frontend',
+    tier: 'support',
     logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg',
   },
   {
-    name: 'CSS3',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg',
-  },
-  {
-    name: 'JavaScript',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg',
-  },
-  {
-    name: 'TypeScript',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg',
-  },
-  {
     name: 'React.js',
+    category: 'frontend',
+    tier: 'core',
     logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg',
   },
   {
     name: 'Tailwind CSS',
+    category: 'frontend',
+    tier: 'mid',
     logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg',
   },
   {
-    name: 'Bootstrap',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg',
-  },
-];
-
-const BACKEND_TOOLS = [
-  {
-    name: 'Node.js',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg',
-  },
-  {
-    name: 'NestJS',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nestjs/nestjs-original.svg',
-  },
-  {
     name: 'TypeScript',
+    category: 'frontend',
+    tier: 'core',
     logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg',
   },
   {
-    name: 'PostgreSQL',
-    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg',
+    name: 'CSS3',
+    category: 'frontend',
+    tier: 'support',
+    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg',
+  },
+  {
+    name: 'JavaScript',
+    category: 'frontend',
+    tier: 'mid',
+    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg',
+  },
+  {
+    name: 'Bootstrap',
+    category: 'frontend',
+    tier: 'support',
+    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg',
+  },
+  {
+    name: 'Node.js',
+    category: 'backend',
+    tier: 'core',
+    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg',
   },
   {
     name: 'MongoDB',
+    category: 'backend',
+    tier: 'mid',
     logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg',
   },
   {
+    name: 'NestJS',
+    category: 'backend',
+    tier: 'core',
+    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nestjs/nestjs-original.svg',
+  },
+  {
+    name: 'PostgreSQL',
+    category: 'backend',
+    tier: 'core',
+    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg',
+  },
+  {
     name: 'Git & GitHub',
+    category: 'backend',
+    tier: 'support',
     logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg',
   },
 ];
 
-function TechMarqueeRow({ items, direction = 'left' }) {
-  // Repeat each half so it always spans wider than any viewport
-  const halfTrack = [...items, ...items];
-  const animationClass = direction === 'left' ? 'animate-marquee-left' : 'animate-marquee-right';
+const FILTERS = [
+  { id: 'all', label: 'All Stack' },
+  { id: 'frontend', label: 'Frontend & UI' },
+  { id: 'backend', label: 'Backend & Data' },
+];
 
-  const renderHalf = (halfKey) => (
-    <div className="flex shrink-0 items-center gap-5 sm:gap-6 pr-5 sm:pr-6">
-      {halfTrack.map((tech, idx) => (
-        <div
-          key={`${halfKey}-${tech.name}-${idx}`}
-          className="w-36 sm:w-40 shrink-0 bg-white rounded-3xl py-6 px-4 border border-slate-100 shadow-[0_18px_24px_-10px_rgba(15,23,42,0.14),0_4px_10px_-4px_rgba(15,23,42,0.05)] hover:-translate-y-1.5 hover:border-violet-200 hover:shadow-[0_24px_32px_-10px_rgba(139,92,246,0.25),0_8px_16px_-4px_rgba(15,23,42,0.08)] transition-all duration-300 flex flex-col items-center justify-center gap-3 group"
-        >
-          <img
-            src={tech.logo}
-            alt={tech.name}
-            loading="lazy"
-            className="w-12 h-12 sm:w-14 sm:h-14 object-contain group-hover:scale-110 transition-transform duration-300"
-          />
-          <span className="text-xs sm:text-sm font-bold text-slate-700">
-            {tech.name}
-          </span>
-        </div>
-      ))}
-    </div>
-  );
+const TIER_STYLES = {
+  core: {
+    ball: 'w-24 h-24 sm:w-28 sm:h-28',
+    icon: 'w-11 h-11 sm:w-13 sm:h-13',
+  },
+  mid: {
+    ball: 'w-20 h-20 sm:w-24 sm:h-24',
+    icon: 'w-9 h-9 sm:w-11 sm:h-11',
+  },
+  support: {
+    ball: 'w-20 h-20 sm:w-[84px] sm:h-[84px]',
+    icon: 'w-9 h-9 sm:w-10 sm:h-10',
+  },
+};
+
+const CLOUD_OFFSETS = [
+  'sm:translate-y-3',
+  'sm:-translate-y-2',
+  'sm:translate-y-5',
+  'sm:-translate-y-1',
+  'sm:translate-y-4',
+  'sm:-translate-y-3',
+];
+
+// Build a subdivided icosahedron (detail = 1 -> 80 triangular facets) once at module load
+function normalize([x, y, z]) {
+  const len = Math.hypot(x, y, z) || 1;
+  return [x / len, y / len, z / len];
+}
+
+function createSubdividedIcosahedron() {
+  const t = (1 + Math.sqrt(5)) / 2;
+  const rawVerts = [
+    [-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0],
+    [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t],
+    [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1],
+  ].map(normalize);
+
+  const baseFaces = [
+    [0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11],
+    [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8],
+    [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9],
+    [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1],
+  ];
+
+  const faces = [];
+  for (const [ia, ib, ic] of baseFaces) {
+    const a = rawVerts[ia];
+    const b = rawVerts[ib];
+    const c = rawVerts[ic];
+    const ab = normalize([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2]);
+    const bc = normalize([(b[0] + c[0]) / 2, (b[1] + c[1]) / 2, (b[2] + c[2]) / 2]);
+    const ca = normalize([(c[0] + a[0]) / 2, (c[1] + a[1]) / 2, (c[2] + a[2]) / 2]);
+
+    faces.push([a, ab, ca], [b, bc, ab], [c, ca, bc], [ab, bc, ca]);
+  }
+  return faces;
+}
+
+const ICOSAHEDRON_FACES = createSubdividedIcosahedron();
+const KEY_LIGHT = normalize([-0.52, -0.62, 0.72]);
+const RIM_LIGHT = normalize([0.65, 0.68, 0.25]);
+
+function rotatePoint([x, y, z], rx, ry) {
+  const cosY = Math.cos(ry);
+  const sinY = Math.sin(ry);
+  const x1 = x * cosY + z * sinY;
+  const z1 = -x * sinY + z * cosY;
+
+  const cosX = Math.cos(rx);
+  const sinX = Math.sin(rx);
+  const y2 = y * cosX - z1 * sinX;
+  const z2 = y * sinX + z1 * cosX;
+
+  return [x1, y2, z2];
+}
+
+function shadeFacet(normal) {
+  const key = Math.max(0, normal[0] * KEY_LIGHT[0] + normal[1] * KEY_LIGHT[1] + normal[2] * KEY_LIGHT[2]);
+  const rim = Math.max(0, normal[0] * RIM_LIGHT[0] + normal[1] * RIM_LIGHT[1] + normal[2] * RIM_LIGHT[2]);
+
+  const brightness = Math.min(1, 0.36 + key * 0.64);
+  const r = Math.round(182 + brightness * 73 + rim * 12);
+  const g = Math.round(176 + brightness * 77 + rim * 4);
+  const b = Math.round(212 + brightness * 43 + rim * 24);
+
+  return `rgb(${Math.min(255, r)}, ${Math.min(255, g)}, ${Math.min(255, b)})`;
+}
+
+function TechBall({ tech, index }) {
+  const ballRef = useRef(null);
+  const baseRx = ((index % 3) - 1) * 0.14;
+  const baseRy = ((index % 5) - 2) * 0.16;
+
+  const [tilt, setTilt] = useState({ rx: baseRx, ry: baseRy });
+
+  const facets = useMemo(() => {
+    const cx = 60;
+    const cy = 60;
+    const radius = 52;
+    const result = [];
+
+    for (let i = 0; i < ICOSAHEDRON_FACES.length; i++) {
+      const [v0, v1, v2] = ICOSAHEDRON_FACES[i];
+      const p0 = rotatePoint(v0, tilt.rx, tilt.ry);
+      const p1 = rotatePoint(v1, tilt.rx, tilt.ry);
+      const p2 = rotatePoint(v2, tilt.rx, tilt.ry);
+
+      const ux = p1[0] - p0[0];
+      const uy = p1[1] - p0[1];
+      const uz = p1[2] - p0[2];
+      const vx = p2[0] - p0[0];
+      const vy = p2[1] - p0[1];
+      const vz = p2[2] - p0[2];
+
+      const nx = uy * vz - uz * vy;
+      const ny = uz * vx - ux * vz;
+      const nz = ux * vy - uy * vx;
+
+      if (nz <= 0) continue;
+
+      const normal = normalize([nx, ny, nz]);
+      const avgZ = (p0[2] + p1[2] + p2[2]) / 3;
+      const points = `${(cx + p0[0] * radius).toFixed(1)},${(cy + p0[1] * radius).toFixed(1)} ${(cx + p1[0] * radius).toFixed(1)},${(cy + p1[1] * radius).toFixed(1)} ${(cx + p2[0] * radius).toFixed(1)},${(cy + p2[1] * radius).toFixed(1)}`;
+
+      result.push({
+        id: i,
+        points,
+        fill: shadeFacet(normal),
+        z: avgZ,
+      });
+    }
+
+    result.sort((a, b) => a.z - b.z);
+    return result;
+  }, [tilt.rx, tilt.ry]);
+
+  const handlePointerMove = (e) => {
+    if (!ballRef.current) return;
+    const rect = ballRef.current.getBoundingClientRect();
+    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+    setTilt({
+      rx: baseRx - ny * 0.45,
+      ry: baseRy + nx * 0.45,
+    });
+  };
+
+  const handlePointerLeave = () => {
+    setTilt({ rx: baseRx, ry: baseRy });
+  };
+
+  const logoOffsetX = (tilt.ry - baseRy) * 12;
+  const logoOffsetY = -(tilt.rx - baseRx) * 12;
+
+  const tierStyle = TIER_STYLES[tech.tier] || TIER_STYLES.mid;
+  const floatClass = index % 2 === 0 ? 'animate-float-slow' : 'animate-float-reverse';
+  const cloudOffset = CLOUD_OFFSETS[index % CLOUD_OFFSETS.length];
 
   return (
-    <div className="group/marquee relative w-full overflow-hidden py-4 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
-      <div className={`flex w-max ${animationClass} group-hover/marquee:[animation-play-state:paused]`}>
-        {renderHalf('a')}
-        {renderHalf('b')}
+    <div
+      ref={ballRef}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      className={`group flex flex-col items-center justify-center gap-3 select-none cursor-pointer ${cloudOffset}`}
+    >
+      {/* Outer gentle float wrapper */}
+      <div
+        className={floatClass}
+        style={{ animationDelay: `${((index * 0.55) % 3.2).toFixed(2)}s` }}
+      >
+        {/* Inner springy hover lift wrapper */}
+        <div
+          className={`relative ${tierStyle.ball} flex items-center justify-center transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-2.5 group-hover:scale-110`}
+        >
+          <svg
+            viewBox="0 0 120 120"
+            className="w-full h-full drop-shadow-[0_12px_18px_rgba(15,23,42,0.12)]"
+            aria-hidden="true"
+          >
+            {facets.map((facet) => (
+              <polygon
+                key={facet.id}
+                points={facet.points}
+                fill={facet.fill}
+                stroke={facet.fill}
+                strokeWidth="0.65"
+                strokeLinejoin="round"
+              />
+            ))}
+          </svg>
+
+          <div
+            className="pointer-events-none absolute inset-0 flex items-center justify-center transition-transform duration-150 ease-out"
+            style={{
+              transform: `translate3d(${logoOffsetX.toFixed(1)}px, ${logoOffsetY.toFixed(1)}px, 0)`,
+            }}
+          >
+            <img
+              src={tech.logo}
+              alt={tech.name}
+              loading="lazy"
+              className={`${tierStyle.icon} object-contain drop-shadow-[0_3px_6px_rgba(15,23,42,0.16)] transition-transform duration-300 group-hover:scale-105`}
+            />
+          </div>
+        </div>
       </div>
+
+      <span className="text-xs sm:text-sm font-semibold font-heading text-slate-700 group-hover:text-[#7c3aed] transition-colors duration-200">
+        {tech.name}
+      </span>
     </div>
   );
 }
 
 export default function Expertise() {
+  const [activeFilter, setActiveFilter] = useState('all');
+
+  const visibleTech = useMemo(() => {
+    if (activeFilter === 'all') return TECH_STACK;
+    return TECH_STACK.filter((item) => item.category === activeFilter);
+  }, [activeFilter]);
 
   return (
     <section
       id="expertise"
       className="relative py-20 sm:py-28 overflow-hidden bg-gradient-to-b from-[#faf9ff] via-white to-[#faf9ff] w-full border-t border-slate-100"
     >
-      {/* Crisp Two-Tone Layered Corner Shapes (2 Corners) */}
+      {/* Crisp Two-Tone Layered Corner Shapes */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <svg
           viewBox="0 0 240 240"
@@ -125,9 +333,9 @@ export default function Expertise() {
         <div className="hidden md:block absolute top-24 right-[18%] w-2.5 h-2.5 rounded-full bg-[#7c3aed]" />
       </div>
 
-      <div className="relative z-10 w-full px-2 sm:px-4 lg:px-6">
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header (centered) */}
-        <div className="max-w-3xl mb-14 text-center mx-auto">
+        <div className="max-w-3xl mb-10 text-center mx-auto">
           <div className="inline-block mb-4">
             <span className="text-base sm:text-lg font-bold font-heading text-[#090e1a] tracking-tight">
               Our Technology Ecosystem
@@ -141,16 +349,36 @@ export default function Expertise() {
               Powered By Technology.
             </span>
           </h2>
-
-          <p className="text-sm sm:text-base text-slate-600 font-normal leading-relaxed mt-4 max-w-2xl mx-auto">
-            We leverage modern frameworks, development tools and emerging technologies to engineer solutions that are reliable, adaptable and built for the future.
-          </p>
         </div>
 
-        {/* Dual Opposing Auto-Scroll Tech Pills */}
-        <div className="space-y-3 sm:space-y-4">
-          <TechMarqueeRow items={FRONTEND_TOOLS} direction="left" />
-          <TechMarqueeRow items={BACKEND_TOOLS} direction="right" />
+        {/* Minimal Category Filter Switcher */}
+        <div className="flex justify-center mb-12">
+          <div className="inline-flex items-center gap-1 rounded-full bg-white p-1.5 border border-violet-100 shadow-sm">
+            {FILTERS.map((filter) => {
+              const isSelected = activeFilter === filter.id;
+              return (
+                <button
+                  key={filter.id}
+                  type="button"
+                  onClick={() => setActiveFilter(filter.id)}
+                  className={`rounded-full px-4 sm:px-5 py-2 text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
+                    isSelected
+                      ? 'bg-[#8B5CF6] text-white shadow-sm'
+                      : 'text-slate-600 hover:text-[#7c3aed]'
+                  }`}
+                >
+                  {filter.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Depth-Layered Floating 3D Cloud */}
+        <div className="max-w-5xl mx-auto flex flex-wrap items-center justify-center gap-x-8 gap-y-12 sm:gap-x-12 sm:gap-y-16 pb-8">
+          {visibleTech.map((tech, index) => (
+            <TechBall key={tech.name} tech={tech} index={index} />
+          ))}
         </div>
       </div>
     </section>

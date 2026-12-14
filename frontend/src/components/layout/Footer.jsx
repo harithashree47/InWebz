@@ -262,7 +262,7 @@ export default function Footer() {
                 className="font-heading font-extrabold uppercase"
                 style={{ fontSize: '215px', letterSpacing: '-0.04em' }}
               >
-                INWEBZZ
+                INWEBZ
               </text>
             </clipPath>
             <linearGradient id="riverTextGrad" x1="0" y1="0" x2="0" y2="1">
@@ -283,10 +283,10 @@ export default function Footer() {
             className="font-heading font-extrabold uppercase"
             style={{ fontSize: '215px', letterSpacing: '-0.04em' }}
           >
-            INWEBZZ
+            INWEBZ
           </text>
 
-          {/* Flowing Liquid River Clipped Inside INWEBZZ Letters */}
+          {/* Flowing Liquid River Clipped Inside INWEBZ Letters */}
           <g clipPath="url(#inwebzzTextClip)">
             <g
               className="transition-transform duration-[1500ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
