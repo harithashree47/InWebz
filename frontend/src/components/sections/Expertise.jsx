@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 
 const TECH_STACK = [
   {
@@ -162,10 +162,10 @@ function shadeFacet(normal) {
   const key = Math.max(0, normal[0] * KEY_LIGHT[0] + normal[1] * KEY_LIGHT[1] + normal[2] * KEY_LIGHT[2]);
   const rim = Math.max(0, normal[0] * RIM_LIGHT[0] + normal[1] * RIM_LIGHT[1] + normal[2] * RIM_LIGHT[2]);
 
-  const brightness = Math.min(1, 0.36 + key * 0.64);
-  const r = Math.round(182 + brightness * 73 + rim * 12);
-  const g = Math.round(176 + brightness * 77 + rim * 4);
-  const b = Math.round(212 + brightness * 43 + rim * 24);
+  const brightness = Math.min(1, 0.55 + key * 0.45);
+  const r = Math.round(216 + brightness * 39 + rim * 10);
+  const g = Math.round(212 + brightness * 43 + rim * 6);
+  const b = Math.round(238 + brightness * 17 + rim * 16);
 
   return `rgb(${Math.min(255, r)}, ${Math.min(255, g)}, ${Math.min(255, b)})`;
 }
@@ -258,7 +258,7 @@ function TechBall({ tech, index }) {
         >
           <svg
             viewBox="0 0 120 120"
-            className="w-full h-full drop-shadow-[0_12px_18px_rgba(15,23,42,0.12)]"
+            className="w-full h-full"
             aria-hidden="true"
           >
             {facets.map((facet) => (
@@ -283,7 +283,7 @@ function TechBall({ tech, index }) {
               src={tech.logo}
               alt={tech.name}
               loading="lazy"
-              className={`${tierStyle.icon} object-contain drop-shadow-[0_3px_6px_rgba(15,23,42,0.16)] transition-transform duration-300 group-hover:scale-105`}
+              className={`${tierStyle.icon} object-contain transition-transform duration-300 group-hover:scale-105`}
             />
           </div>
         </div>
@@ -298,6 +298,32 @@ function TechBall({ tech, index }) {
 
 export default function Expertise() {
   const [activeFilter, setActiveFilter] = useState('all');
+  const [indicatorStyle, setIndicatorStyle] = useState({ left: 0, width: 0, ready: false });
+  const [isStretching, setIsStretching] = useState(false);
+  const filterBtnRefs = useRef({});
+
+  useEffect(() => {
+    const updateIndicator = () => {
+      const btn = filterBtnRefs.current[activeFilter];
+      if (!btn) return;
+      setIndicatorStyle({
+        left: btn.offsetLeft,
+        width: btn.offsetWidth,
+        ready: true,
+      });
+    };
+
+    updateIndicator();
+    window.addEventListener('resize', updateIndicator);
+    return () => window.removeEventListener('resize', updateIndicator);
+  }, [activeFilter]);
+
+  const handleFilterChange = (id) => {
+    if (id === activeFilter) return;
+    setIsStretching(true);
+    setActiveFilter(id);
+    setTimeout(() => setIsStretching(false), 180);
+  };
 
   const visibleTech = useMemo(() => {
     if (activeFilter === 'all') return TECH_STACK;
@@ -351,19 +377,35 @@ export default function Expertise() {
           </h2>
         </div>
 
-        {/* Minimal Category Filter Switcher */}
+        {/* Liquid / Jelly Category Filter Switcher */}
         <div className="flex justify-center mb-12">
-          <div className="inline-flex items-center gap-1 rounded-full bg-white p-1.5 border border-violet-100 shadow-sm">
+          <div className="relative inline-flex items-center gap-1 rounded-full bg-white p-1.5 border border-violet-100 shadow-sm">
+            {/* Sliding Jelly Pill */}
+            <span
+              aria-hidden="true"
+              style={{
+                transform: `translateX(${indicatorStyle.left}px) ${
+                  isStretching ? 'scaleX(1.12) scaleY(0.88)' : 'scaleX(1) scaleY(1)'
+                }`,
+                width: `${indicatorStyle.width}px`,
+                opacity: indicatorStyle.ready ? 1 : 0,
+              }}
+              className="pointer-events-none absolute left-0 top-1.5 bottom-1.5 z-0 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#7c3aed] shadow-[0_6px_18px_-4px_rgba(139,92,246,0.5)] transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
+            />
+
             {FILTERS.map((filter) => {
               const isSelected = activeFilter === filter.id;
               return (
                 <button
                   key={filter.id}
+                  ref={(el) => {
+                    filterBtnRefs.current[filter.id] = el;
+                  }}
                   type="button"
-                  onClick={() => setActiveFilter(filter.id)}
-                  className={`rounded-full px-4 sm:px-5 py-2 text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
+                  onClick={() => handleFilterChange(filter.id)}
+                  className={`relative z-10 rounded-full px-4 sm:px-5 py-2 text-xs sm:text-sm font-semibold transition-colors duration-300 cursor-pointer ${
                     isSelected
-                      ? 'bg-[#8B5CF6] text-white shadow-sm'
+                      ? 'text-white'
                       : 'text-slate-600 hover:text-[#7c3aed]'
                   }`}
                 >
@@ -374,8 +416,37 @@ export default function Expertise() {
           </div>
         </div>
 
-        {/* Depth-Layered Floating 3D Cloud */}
-        <div className="max-w-5xl mx-auto flex flex-wrap items-center justify-center gap-x-8 gap-y-12 sm:gap-x-12 sm:gap-y-16 pb-8">
+        {/* Mobile (< sm): Horizontal Left-to-Right Scrolling 3D Tech Balls */}
+        <div className="sm:hidden space-y-4 -mx-4">
+          {(activeFilter === 'all'
+            ? [
+                { items: visibleTech.slice(0, 6), dir: 'animate-marquee-right' },
+                { items: visibleTech.slice(6), dir: 'animate-marquee-left' },
+              ]
+            : [{ items: visibleTech, dir: 'animate-marquee-right' }]
+          ).map((row, rIdx) => {
+            const track = [...row.items, ...row.items];
+            return (
+              <div
+                key={`mob-row-${rIdx}`}
+                className="relative w-full overflow-hidden py-3 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+              >
+                <div className={`flex w-max ${row.dir}`}>
+                  {[0, 1].map((half) => (
+                    <div key={half} className="flex shrink-0 items-center gap-7 pr-7">
+                      {track.map((tech, idx) => (
+                        <TechBall key={`mob-${rIdx}-${half}-${tech.name}-${idx}`} tech={tech} index={idx} />
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Desktop / Tablet (sm+): Depth-Layered Floating 3D Cloud */}
+        <div className="hidden sm:flex max-w-5xl mx-auto flex-wrap items-center justify-center gap-x-12 gap-y-16 pb-8">
           {visibleTech.map((tech, index) => (
             <TechBall key={tech.name} tech={tech} index={index} />
           ))}
