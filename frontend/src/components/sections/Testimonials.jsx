@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, Quote, Star } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Quote, Star, UserRound } from 'lucide-react';
 import FadeIn from '../common/FadeIn';
 
 const REVIEWS = [
@@ -9,25 +9,22 @@ const REVIEWS = [
     author: 'Priya Sharma',
     role: 'Chief Executive Officer',
     company: 'TechVista Innovations',
-    avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=85',
     rating: 5,
   },
   {
     quote:
       'Working with Inwebzz was effortless. They transformed complex operational requirements into an intuitive web application that our entire organization relies on daily.',
-    author: 'Marcus Vance',
+    author: 'Arjun Nair',
     role: 'Head of Engineering',
-    company: 'CloudSprint Global',
-    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=85',
+    company: 'CloudSprint Labs',
     rating: 5,
   },
   {
     quote:
       'The attention to detail in their UI/UX and backend engineering is exceptional. Our conversion rate increased by 142% post-launch. Truly an elite software partner.',
-    author: 'Julian de Saint-Germain',
+    author: 'Kavya Krishnan',
     role: 'VP of Digital Commerce',
-    company: 'Atelier Maison Group',
-    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=85',
+    company: 'Verve Retail Solutions',
     rating: 5,
   },
 ];
@@ -91,8 +88,8 @@ export default function Testimonials() {
               <ChevronLeft className="h-5 w-5" />
             </button>
 
-            {/* Main Split Card with Smooth Horizontal Auto-Scroll Track */}
-            <div className="w-full max-w-4xl bg-slate-50/70 rounded-3xl border border-slate-200/75 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.1)] overflow-hidden">
+            {/* Main Testimonial Card with Smooth Horizontal Auto-Scroll Track */}
+            <div className="w-full max-w-3xl bg-slate-50/70 rounded-3xl border border-slate-200/75 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.1)] overflow-hidden">
               <div
                 className="flex transition-transform duration-700 ease-out"
                 style={{ transform: `translateX(-${activeIndex * 100}%)` }}
@@ -100,33 +97,29 @@ export default function Testimonials() {
                 {REVIEWS.map((rev, idx) => (
                   <div
                     key={idx}
-                    className="w-full shrink-0 grid grid-cols-1 md:grid-cols-12 items-center"
+                    className="w-full shrink-0 p-7 sm:p-11 text-left space-y-6"
                   >
-                    {/* Left Portrait Image */}
-                    <div className="md:col-span-5 h-64 sm:h-72 md:h-80 overflow-hidden bg-slate-200">
-                      <img
-                        src={rev.avatar}
-                        alt={rev.author}
-                        className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
-                      />
+                    <div className="flex items-center justify-between">
+                      <Quote className="h-8 w-8 text-violet-300" />
+                      <div className="flex items-center gap-1 text-[#8B5CF6]">
+                        {[...Array(rev.rating)].map((_, i) => (
+                          <Star key={i} className="h-4 w-4 fill-[#8B5CF6] stroke-none" />
+                        ))}
+                      </div>
                     </div>
 
-                    {/* Right Quote & Author */}
-                    <div className="md:col-span-7 p-7 sm:p-10 text-left space-y-5">
-                      <div className="flex items-center justify-between">
-                        <Quote className="h-8 w-8 text-violet-300" />
-                        <div className="flex items-center gap-1 text-[#8B5CF6]">
-                          {[...Array(rev.rating)].map((_, i) => (
-                            <Star key={i} className="h-4 w-4 fill-[#8B5CF6] stroke-none" />
-                          ))}
-                        </div>
+                    <p className="text-base sm:text-xl text-slate-700 leading-relaxed font-normal">
+                      &ldquo;{rev.quote}&rdquo;
+                    </p>
+
+                    <div className="pt-2 flex items-center gap-4">
+                      <div
+                        aria-hidden="true"
+                        className="h-12 w-12 shrink-0 rounded-full bg-gradient-to-br from-violet-100 to-[#ede9fe] border border-violet-200/80 text-[#7c3aed] flex items-center justify-center shadow-sm"
+                      >
+                        <UserRound className="h-6 w-6 stroke-[1.8]" />
                       </div>
-
-                      <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-normal">
-                        &ldquo;{rev.quote}&rdquo;
-                      </p>
-
-                      <div className="pt-2">
+                      <div>
                         <div className="text-base font-bold font-heading text-[#090e1a]">
                           {rev.author}
                         </div>

@@ -9,28 +9,28 @@ const PROCESS_STEPS = [
     title: 'Share Your Idea',
     description: 'We listen to your goals, timeline, and what you need built.',
     Icon: MessageSquare,
-    offsetClass: 'lg:mt-0',
+    offsetClass: 'mt-0',
   },
   {
     step: '02',
     title: 'Plan & Design',
     description: 'We map out the pages and create a clean, easy-to-use design.',
     Icon: PenTool,
-    offsetClass: 'lg:mt-12',
+    offsetClass: 'mt-12',
   },
   {
     step: '03',
     title: 'Build & Review',
     description: 'We build your project step by step and share regular updates.',
     Icon: Code2,
-    offsetClass: 'lg:mt-0',
+    offsetClass: 'mt-0',
   },
   {
     step: '04',
     title: 'Launch & Support',
     description: 'We launch your project smoothly and help whenever you need us.',
     Icon: Rocket,
-    offsetClass: 'lg:mt-12',
+    offsetClass: 'mt-12',
   },
 ];
 
@@ -61,7 +61,6 @@ export default function Process() {
   const [isPaused, setIsPaused] = useState(false);
 
   const riderRef = useRef(null);
-  const mobileRiderRef = useRef(null);
   const riderScaleRef = useRef(null);
   const currentScaleRef = useRef(1.4);
   const backWheelRef = useRef(null);
@@ -91,14 +90,6 @@ export default function Process() {
 
       if (riderRef.current) {
         riderRef.current.setAttribute('transform', `translate(${x}, ${y}) rotate(${angle})`);
-      }
-      if (mobileRiderRef.current) {
-        const mx = 36 + (Math.min(3, p) / 3) * 328;
-        const mScale = 1.05 + (Math.min(3, p) / 3) * 0.35;
-        mobileRiderRef.current.setAttribute(
-          'transform',
-          `translate(${mx}, 28) scale(${mScale})`
-        );
       }
 
       const coinsCollected = p >= 2.96 ? 3 : p >= 1.96 ? 2 : p >= 0.96 ? 1 : 0;
@@ -175,20 +166,106 @@ export default function Process() {
           </p>
         </FadeIn>
 
-        {/* 4 Alternating Steps with Progressive 1 -> 4 Highlight & Curved Dashed Connectors */}
+        {/* MOBILE / TABLET (< lg): Progressive 1-2-3-4 Vertical Pipeline */}
         <div
-          className="relative max-w-6xl mx-auto"
+          className="lg:hidden max-w-md mx-auto px-3 pt-2"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
-          {/* Desktop Curved Dashed SVG Connectors + Travelling Rider */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 1200 112"
-            preserveAspectRatio="none"
-            fill="none"
-            className="hidden lg:block pointer-events-none absolute top-0 left-0 w-full h-28 z-20 overflow-visible"
+          {PROCESS_STEPS.map((step, idx) => {
+            const Icon = step.Icon;
+            const isLast = idx === PROCESS_STEPS.length - 1;
+            const isActive = activeStep === idx;
+            const isCompleted = activeStep >= idx;
+            const isLineLit = activeStep > idx;
+
+            return (
+              <div
+                key={`mob-${step.step}`}
+                onClick={() => jumpToStep(idx)}
+                className="relative flex items-start gap-4 cursor-pointer"
+              >
+                {/* Left Step Node + Vertical Pipeline Line */}
+                <div className="flex flex-col items-center shrink-0">
+                  <div
+                    className={`relative h-13 w-13 rounded-full flex items-center justify-center transition-all duration-500 ${
+                      isCompleted
+                        ? 'bg-[#8B5CF6] border-2 border-[#8B5CF6] text-white shadow-[0_12px_26px_-6px_rgba(139,92,246,0.42)]'
+                        : 'bg-white border border-slate-200 text-[#8B5CF6] shadow-[0_10px_24px_-6px_rgba(15,23,42,0.08)]'
+                    }`}
+                  >
+                    <Icon className="h-5 w-5 stroke-[1.8]" />
+
+                    {isCompleted ? (
+                      <span
+                        title="Completed"
+                        className="animate-coin-rise absolute -top-3.5 left-1/2 -translate-x-1/2 h-6 w-6 flex items-center justify-center drop-shadow-[0_4px_10px_rgba(217,119,6,0.4)]"
+                      >
+                        <svg viewBox="0 0 36 36" className="h-6 w-6" fill="none">
+                          <circle cx="18" cy="19.5" r="14" fill="#B45309" />
+                          <circle cx="18" cy="17" r="14" fill="#FACC15" stroke="#FEF08A" strokeWidth="1.5" />
+                          <circle cx="18" cy="17" r="10.8" stroke="#92400E" strokeOpacity="0.4" strokeWidth="1" strokeDasharray="1.6 1.4" />
+                          <path
+                            d="M 12.6 17.4 L 16.2 21 L 23.6 13.4"
+                            stroke="#92400E"
+                            strokeWidth="2.4"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </span>
+                    ) : (
+                      <span className="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-violet-50 text-[#7c3aed] border border-violet-200 text-[10px] font-bold font-mono flex items-center justify-center shadow-sm">
+                        {step.step}
+                      </span>
+                    )}
+                  </div>
+
+                  {!isLast && (
+                    <div
+                      aria-hidden="true"
+                      className={`w-1 h-12 my-1.5 rounded-full transition-all duration-500 ${
+                        isLineLit
+                          ? 'bg-gradient-to-b from-amber-400 via-yellow-400 to-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.45)]'
+                          : 'bg-slate-200'
+                      }`}
+                    />
+                  )}
+                </div>
+
+                {/* Right Step Content */}
+                <div className={`pt-1.5 ${!isLast ? 'pb-6' : ''}`}>
+                  <h3
+                    className={`text-base font-bold font-heading transition-colors duration-300 ${
+                      isActive ? 'text-[#8B5CF6]' : 'text-[#090e1a]'
+                    }`}
+                  >
+                    {step.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-500 leading-relaxed mt-1">
+                    {step.description}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* DESKTOP (lg+): 4 Alternating Steps with Curved Dashed Connectors */}
+        <div className="hidden lg:block">
+          <div
+            className="relative max-w-6xl mx-auto"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
           >
+            {/* Curved Dashed SVG Connectors + Travelling Rider */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 1200 112"
+              preserveAspectRatio="none"
+              fill="none"
+              className="pointer-events-none absolute top-0 left-0 w-full h-28 z-20 overflow-visible"
+            >
             {CONNECTOR_PATHS.map((d, idx) => {
               const isLit = activeStep > idx;
               return (
@@ -255,83 +332,11 @@ export default function Process() {
             </g>
           </svg>
 
-          {/* Mobile / Tablet Compact Cyclist Route Track */}
-          <div className="lg:hidden mb-8 px-2">
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 400 48"
-              fill="none"
-              className="w-full max-w-md mx-auto h-12 overflow-visible"
-            >
-              <line
-                x1="36"
-                y1="28"
-                x2="364"
-                y2="28"
-                stroke="#cbd5e1"
-                strokeWidth="2"
-                strokeDasharray="5 5"
-                strokeLinecap="round"
-              />
-              <line
-                x1="36"
-                y1="28"
-                x2={36 + (activeStep / 3) * 328}
-                y2="28"
-                stroke="#8B5CF6"
-                strokeWidth="2.5"
-                strokeDasharray="5 5"
-                strokeLinecap="round"
-                className="transition-all duration-500"
-              />
-              {[0, 1, 2, 3].map((nodeIdx) => {
-                const cx = 36 + (nodeIdx / 3) * 328;
-                const lit = activeStep >= nodeIdx;
-                return (
-                  <circle
-                    key={nodeIdx}
-                    cx={cx}
-                    cy="28"
-                    r="5"
-                    fill={lit ? '#8B5CF6' : '#ffffff'}
-                    stroke={lit ? '#8B5CF6' : '#cbd5e1'}
-                    strokeWidth="2"
-                    className="transition-colors duration-300"
-                  />
-                );
-              })}
-              <g ref={mobileRiderRef} transform="translate(36, 28) scale(1.05)">
-                <g transform="translate(0, -10)">
-                  <circle cx="-8" cy="5" r="4" fill="#ffffff" stroke="#8B5CF6" strokeWidth="1.8" />
-                  <circle cx="9" cy="5" r="4" fill="#ffffff" stroke="#8B5CF6" strokeWidth="1.8" />
-                  <path
-                    d="M -8 5 L -1 -1 L 6 -1 L 9 5 M -1 -1 L 1 5 L -8 5 M 5 -4 L 7.5 -4"
-                    stroke="#090e1a"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    fill="none"
-                  />
-                  <path
-                    d="M -2 -2 L 1 -8 L 6 -4"
-                    stroke="#8B5CF6"
-                    strokeWidth="2.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    fill="none"
-                  />
-                  <circle cx="2" cy="-12.5" r="3.4" fill="#ffffff" stroke="#8B5CF6" strokeWidth="1.8" />
-                </g>
-              </g>
-            </svg>
-          </div>
-
-          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 sm:gap-10 lg:gap-8">
+          <div className="relative z-10 grid grid-cols-4 gap-6 lg:gap-8">
             {PROCESS_STEPS.map((step, idx) => {
               const Icon = step.Icon;
               const isActive = activeStep === idx;
               const isCompleted = activeStep >= idx;
-              const isReached = activeStep >= idx;
 
               return (
                 <FadeIn
@@ -343,7 +348,7 @@ export default function Process() {
                   <div
                     onMouseEnter={() => jumpToStep(idx)}
                     onClick={() => jumpToStep(idx)}
-                    className="flex flex-col items-center text-center cursor-pointer group [perspective:600px] pt-4 lg:pt-0"
+                    className="flex flex-col items-center text-center cursor-pointer group [perspective:600px]"
                   >
                     {/* Floating Circular Icon (3D flip + primary bg when completed) + Coin Badge */}
                     <div
@@ -452,7 +457,7 @@ export default function Process() {
 
                     {/* Title */}
                     <h3
-                      className={`text-lg sm:text-xl font-bold font-heading mb-2.5 transition-colors duration-300 ${
+                      className={`text-sm sm:text-base lg:text-xl font-bold font-heading mb-1.5 sm:mb-2.5 transition-colors duration-300 ${
                         isActive ? 'text-[#8B5CF6]' : 'text-[#090e1a] group-hover:text-[#8B5CF6]'
                       }`}
                     >
@@ -460,13 +465,14 @@ export default function Process() {
                     </h3>
 
                     {/* Description */}
-                    <p className="text-xs sm:text-sm text-slate-500 leading-relaxed max-w-[230px] font-normal">
+                    <p className="text-[11px] sm:text-xs lg:text-sm text-slate-500 leading-relaxed max-w-[165px] sm:max-w-[210px] lg:max-w-[230px] font-normal">
                       {step.description}
                     </p>
                   </div>
                 </FadeIn>
               );
             })}
+          </div>
           </div>
         </div>
       </div>
